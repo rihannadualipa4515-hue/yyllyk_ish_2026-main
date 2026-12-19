@@ -71,6 +71,8 @@
     });
     const done = completed.includes(stepIndex);
     document.getElementById("task-complete").hidden = !done;
+    const quizLink = document.getElementById("course-quiz-link");
+    if (quizLink) quizLink.hidden = completed.length < stepCount;
     fitLessonContent();
   }
 

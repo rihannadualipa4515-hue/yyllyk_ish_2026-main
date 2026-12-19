@@ -1,0 +1,13 @@
+<nav class="account-menu" aria-label="Hasap menýusy">
+  {% if user.is_authenticated %}
+  <a href="{% url 'courses:results' %}">My Results</a>
+  <span>{{ user.username }}</span>
+  <form method="post" action="{% url 'courses:logout' %}">
+    {% csrf_token %}
+    <button type="submit">Çykmak</button>
+  </form>
+  {% else %}
+  <a href="{% url 'courses:login' %}">Girmek</a>
+  <a href="{% url 'courses:register' %}">Hasap döretmek</a>
+  {% endif %}
+</nav>

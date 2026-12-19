@@ -4,7 +4,7 @@
 {% block title %}{{ course.title }} sapaklary — Ädimme-ädim{% endblock %}
 {% block body_class %}learning-page{% endblock %}
 {% block head %}
-<script defer src="{% static 'courses/app.js' %}?v=20261214-3"></script>
+<script defer src="{% static 'courses/app.js' %}?v=20261219-1"></script>
 {% endblock %}
 
 {% block content %}
@@ -18,9 +18,12 @@
       {% endfor %}
     </nav>
   </div>
-  <div class="progress-summary">
-    <span><b id="done-count">0</b> / {{ step_count }} tamamlandy</span>
-    <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+  <div class="learn-header-right">
+    {% include "courses/account_nav.html" %}
+    <div class="progress-summary">
+      <span><b id="done-count">0</b> / {{ step_count }} tamamlandy</span>
+      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+    </div>
   </div>
 </header>
 
@@ -78,6 +81,11 @@
         {% if has_previous %}<a class="button button-outline" href="{% url 'courses:lesson' course.id previous_index %}">← Öňki</a>{% else %}<span></span>{% endif %}
         {% if has_next %}<a class="button button-primary" href="{% url 'courses:lesson' course.id next_index %}">Indiki →</a>{% else %}<a class="button button-primary" href="{% url 'courses:index' %}">Tamamlamak</a>{% endif %}
       </nav>
+      {% if course.id == "git" or course.id == "github" %}
+      <a class="button button-primary course-quiz-link" id="course-quiz-link" href="{% url 'courses:quiz' course.id %}" hidden>
+        {% if course.id == "git" %}Test Your Git Knowledge{% else %}Test Your GitHub Knowledge{% endif %}
+      </a>
+      {% endif %}
     </div>
   </section>
 

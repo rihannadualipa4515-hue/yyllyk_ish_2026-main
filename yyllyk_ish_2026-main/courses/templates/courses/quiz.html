@@ -1,0 +1,74 @@
+{% extends "courses/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} — Ädimme-ädim okuw{% endblock %}
+{% block head %}
+<script defer src="{% static 'courses/quiz.js' %}?v=1"></script>
+{% endblock %}
+{% block content %}
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{% url 'courses:index' %}">Ädimme-ädim okuw</a>
+    {% include "courses/account_nav.html" %}
+  </div>
+</header>
+<main class="quiz-page" id="quiz-app"
+  data-section="{{ section }}"
+  data-info-url="{% url 'courses:quiz-info' section %}"
+  data-start-url="{% url 'courses:quiz-start' section %}"
+  data-submit-url-template="{% url 'courses:quiz-submit' 0 %}">
+  <section class="quiz-intro" id="quiz-intro">
+    <p class="eyebrow">{{ title }}</p>
+    <h1>{{ title }}</h1>
+    <p>Öwrenen sapaklaryňyza esaslanan soraglara jogap beriň. Jogaplaryňyz test tamamlanandan soň barlanar.</p>
+    <dl class="quiz-meta">
+      <div><dt>Sorag sany</dt><dd id="quiz-question-count">—</dd></div>
+      <div><dt>Wagt</dt><dd id="quiz-duration">—</dd></div>
+      <div><dt>Iň pes geçiş baly</dt><dd id="quiz-pass-score">—</dd></div>
+    </dl>
+    <button class="button button-primary" id="start-quiz" type="button">Testi başlamak</button>
+    <p class="quiz-error" id="quiz-error" role="alert" hidden></p>
+  </section>
+
+  <section class="quiz-session" id="quiz-session" hidden aria-live="polite">
+    <div class="quiz-session-head">
+      <div><p class="eyebrow" id="quiz-name"></p><h1 id="question-title"></h1></div>
+      <div class="quiz-timer" aria-live="off"><span>Galan wagt</span><strong id="remaining-time">--:--</strong></div>
+    </div>
+    <div class="quiz-progress-row">
+      <span id="question-position"></span>
+      <span id="answered-count"></span>
+    </div>
+    <div class="quiz-progress-track"><div id="quiz-progress-fill"></div></div>
+    <div class="question-card">
+      <p class="question-text" id="question-text"></p>
+      <div class="answer-options" id="answer-options"></div>
+      <p class="answer-status" id="answer-status" aria-live="polite"></p>
+    </div>
+    <div class="question-navigation" id="question-navigation"></div>
+    <div class="quiz-controls">
+      <button class="button button-outline" id="previous-question" type="button">← Öňki</button>
+      <p id="unanswered-notice"></p>
+      <button class="button button-primary" id="next-question" type="button">Indiki →</button>
+    </div>
+    <button class="button button-submit" id="submit-quiz" type="button">Testi tabşyrmak</button>
+  </section>
+
+  <section class="quiz-result" id="quiz-result" hidden>
+    <p class="eyebrow">Testiň netijesi</p>
+    <h1 id="result-heading"></h1>
+    <div class="result-stats">
+      <div><span>Dogry jogap</span><strong id="result-correct"></strong></div>
+      <div><span>Nädogry jogap</span><strong id="result-incorrect"></strong></div>
+      <div><span>Jogap berilmedi</span><strong id="result-unanswered"></strong></div>
+      <div><span>Sorag sany</span><strong id="result-total"></strong></div>
+      <div><span>Baha</span><strong id="result-grade"></strong></div>
+    </div>
+    <p class="result-score" id="result-score"></p>
+    <p class="result-status" id="result-status"></p>
+    <div id="review-answers" class="review-answers"></div>
+    <a class="button button-primary" href="{% url 'courses:results' %}">Netijelerime geçmek</a>
+  </section>
+  <form class="csrf-source" aria-hidden="true">{% csrf_token %}</form>
+</main>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "courses/base.html" %}
+{% load static %}
+
+{% block title %}Jogaplary gözden geçirmek — Ädimme-ädim okuw{% endblock %}
+{% block content %}
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{% url 'courses:index' %}">Ädimme-ädim okuw</a>
+    {% include "courses/account_nav.html" %}
+  </div>
+</header>
+<main class="quiz-page">
+  <section class="quiz-result">
+    <p class="eyebrow">Öňki synag</p>
+    <h1>{{ result.title }}</h1>
+    <p class="result-score">{{ result.score }}%</p>
+    <p class="result-status">{% if result.passed %}Üstünlikli geçdiňiz{% else %}Synagdan geçip bilmediňiz{% endif %} · Baha {{ result.grade }}</p>
+    <div class="result-stats">
+      <div><span>Dogry jogap</span><strong>{{ result.correct_count }}</strong></div>
+      <div><span>Nädogry jogap</span><strong>{{ result.incorrect_count }}</strong></div>
+      <div><span>Jogapsyz</span><strong>{{ result.unanswered_count }}</strong></div>
+      <div><span>Sorag sany</span><strong>{{ result.total_questions }}</strong></div>
+    </div>
+    <div class="review-answers">
+      {% for question in result.questions %}
+      <article class="review-card">
+        <p class="eyebrow">{{ forloop.counter }}. sorag</p>
+        <h2>{{ question.text }}</h2>
+        <ul class="review-options">
+          {% for option in question.options %}
+          <li class="{% if option.id == question.correct_answer %}is-correct{% elif option.id == question.selected_answer %}is-wrong{% endif %}">
+            {{ option.text }}
+            {% if option.id == question.correct_answer %}<strong> — Dogry jogap</strong>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+        {% if question.selected_answer == question.correct_answer %}
+        <p class="answer-feedback is-correct">Jogabyňyz dogry!</p>
+        {% elif question.selected_answer %}
+        <p class="answer-feedback is-wrong">Your answer is incorrect. The correct answer is: {% for option in question.options %}{% if option.id == question.correct_answer %}{{ option.text }}{% endif %}{% endfor %}</p>
+        {% else %}
+        <p class="answer-feedback is-wrong">Soraga jogap berilmedi. The correct answer is: {% for option in question.options %}{% if option.id == question.correct_answer %}{{ option.text }}{% endif %}{% endfor %}</p>
+        {% endif %}
+        <p>{{ question.explanation }}</p>
+        <a href="{% url 'courses:lesson' question.lesson_course question.lesson_index %}">Sapagy gaýtadan gözden geçirmek →</a>
+      </article>
+      {% endfor %}
+    </div>
+    <a class="button button-primary" href="{% url 'courses:results' %}">Netijelerime geçmek</a>
+  </section>
+</main>
+{% endblock %}

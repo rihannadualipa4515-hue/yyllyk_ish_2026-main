@@ -1,0 +1,1214 @@
+{
+  "git": {
+    "title": "Test Your Git Knowledge",
+    "duration_seconds_per_question": 30,
+    "questions": [
+      {
+        "id": "git-01",
+        "text": "Haýsy meseleleriň çözülmegi Git-iň esasy maksadydyr?",
+        "options": [
+          {"id": "a", "text": "Faýllaryň wersiýalaryny yzarlamak, öňki ýagdaýa dolanmak we bilelikde işlemek"},
+          {"id": "b", "text": "Diňe kompýuterdäki faýllary arhiwlemek"},
+          {"id": "c", "text": "Web sahypalaryny internetde ýerleşdirmek"},
+          {"id": "d", "text": "Python programmalaryny işletmek"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Sapakda Git-iň üýtgeşmeleri yzarlamak, öňki ýagdaýa dolanmak, topar bilen işlemek we üýtgeşmeleri paýlaşmak üçin ulanylýandygy düşündirilýär.",
+        "section": "git",
+        "lesson_slug": "1-taslama-st-nde-i-lemegi-kyn-ylyklary",
+        "difficulty": "easy"
+      },
+      {
+        "id": "git-02",
+        "text": "Gurnalan Git wersiýasyny terminalda haýsy buýruk görkezýär?",
+        "options": [
+          {"id": "a", "text": "git status"},
+          {"id": "b", "text": "git --version"},
+          {"id": "c", "text": "git log"},
+          {"id": "d", "text": "git init"}
+        ],
+        "correct_answer": "b",
+        "explanation": "git --version kompýuterdäki Git gurnamasynyň wersiýasyny görkezýär.",
+        "section": "git",
+        "lesson_slug": "2-git-i-taryhy-we-esasy-m-mkin-ilikleri",
+        "difficulty": "easy"
+      },
+      {
+        "id": "git-03",
+        "text": "Adaty ýerli Git iş akymynda üýtgeşmeleri taryha ýazmazdan öň haýsy tertip ulanylýar?",
+        "options": [
+          {"id": "a", "text": "git commit → git add → git push"},
+          {"id": "b", "text": "git add → git commit"},
+          {"id": "c", "text": "git push → git init → git status"},
+          {"id": "d", "text": "git merge → git add → git init"}
+        ],
+        "correct_answer": "b",
+        "explanation": "Ilki git add bilen commit-e girjek mazmun staging-e saýlanýar, soňra git commit şol mazmuny taryha ýazýar. Push diňe uzakdaky repozitoriýa bilen paýlaşmak üçin soň ulanylýar.",
+        "section": "git",
+        "lesson_slug": "3-git-bilen-i-lemegi-tertibi-workflow",
+        "difficulty": "easy"
+      },
+      {
+        "id": "git-04",
+        "text": "Git terminologiýasynda branch näme?",
+        "options": [
+          {"id": "a", "text": "Commit-iň düşündiriş ýazgysy"},
+          {"id": "b", "text": "Uzakdaky repozitoriýanyň internet salgysy"},
+          {"id": "c", "text": "Aýratyn iş ýoly"},
+          {"id": "d", "text": "Git sazlamalarynyň faýly"}
+        ],
+        "correct_answer": "c",
+        "explanation": "Branch esasy taryhy bozmazdan aýratyn ugurda işlemek üçin ulanylýan şahadyr.",
+        "section": "git",
+        "lesson_slug": "4-git-s-zl-gi-terminologi-a",
+        "difficulty": "easy"
+      },
+      {
+        "id": "git-05",
+        "text": "Commit awtorynyň adyny ähli ýerli taslamalar üçin bellemek üçin haýsy buýruk dogry?",
+        "options": [
+          {"id": "a", "text": "git config user.name Aman"},
+          {"id": "b", "text": "git config --global user.name \"Aman Amanow\""},
+          {"id": "c", "text": "git user.name --global \"Aman Amanow\""},
+          {"id": "d", "text": "git commit --global user.name"}
+        ],
+        "correct_answer": "b",
+        "explanation": "--global ulanyjynyň ähli taslamalary üçin sazlaýar; user.name commit taryhynda görkeziljek awtoryň adydyr.",
+        "section": "git",
+        "lesson_slug": "5-sazlamalar-ady-yz-we-e-po-ta-yz",
+        "difficulty": "easy"
+      },
+      {
+        "id": "git-06",
+        "text": "Iş taslamasyndaky local sazlama bilen global sazlama tapawutlansa, haýsysy ulanylýar?",
+        "options": [
+          {"id": "a", "text": "System, sebäbi iň ýokary dereje"},
+          {"id": "b", "text": "Global, sebäbi local ony üýtgedip bilmeýär"},
+          {"id": "c", "text": "Local, sebäbi ol global we system sazlamalaryndan ileri tutulýar"},
+          {"id": "d", "text": "Hiç biri; Git sazlamany pozýar"}
+        ],
+        "correct_answer": "c",
+        "explanation": "Sazlama ileri tutulma tertibi Local > Global > System. git config -l ähli sazlamalary sanawlaýar.",
+        "section": "git",
+        "lesson_slug": "6-sazlamalary-g-rmek-we-derejeleri",
+        "difficulty": "medium"
+      },
+      {
+        "id": "git-07",
+        "text": "Bar bolan papkany täze Git repozitoriýasyna öwürmek üçin näme etmeli?",
+        "options": [
+          {"id": "a", "text": "git init"},
+          {"id": "b", "text": "git clone"},
+          {"id": "c", "text": "git add .git"},
+          {"id": "d", "text": "git branch"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git init häzirki papkada gizlin .git papkasyny döredip, Git repozitoriýasyny başlaýar. Faýllary taryha ýazmak üçin soň add we commit gerek.",
+        "section": "git",
+        "lesson_slug": "7-repozitori-a-d-retmek",
+        "difficulty": "easy"
+      },
+      {
+        "id": "git-08",
+        "text": ".git papkasynyň taryhy el bilen üýtgetmezden gurluşyny görmek üçin sapakda haýsy buýruk görkezildi?",
+        "options": [
+          {"id": "a", "text": "git status"},
+          {"id": "b", "text": "tree .git"},
+          {"id": "c", "text": "git log .git"},
+          {"id": "d", "text": "ls .git --delete"}
+        ],
+        "correct_answer": "b",
+        "explanation": "tree .git papkanyň agaç görnüşli mazmunyny görkezýär; sapakdaky duýduryş bu faýllary el bilen üýtgetmezligi aýdýar.",
+        "section": "git",
+        "lesson_slug": "8-repozitori-any-i-ine-seretmek",
+        "difficulty": "easy"
+      },
+      {
+        "id": "git-09",
+        "text": "Yzarlanýan faýly üýtgedip, üýtgeşmäni heniz git add bilen saýlamadyňyz. Faýlyň häzirki ýagdaýy näme?",
+        "options": [
+          {"id": "a", "text": "untracked"},
+          {"id": "b", "text": "staged"},
+          {"id": "c", "text": "modified"},
+          {"id": "d", "text": "unmodified"}
+        ],
+        "correct_answer": "c",
+        "explanation": "Git faýly eýýäm tanaýar, ýöne soňky commit-den soň üýtgändigini görýär: bu modified ýagdaýy. git status ýagdaýy görkezýär.",
+        "section": "git",
+        "lesson_slug": "9-fa-ly-4-agda-y",
+        "difficulty": "easy"
+      },
+      {
+        "id": "git-10",
+        "text": "Täze faýlyň içine tekst ýazyp, täze faýl döretmek üçin sapakda haýsy görnüş görkezildi?",
+        "options": [
+          {"id": "a", "text": "echo \"tekst\" > faýl"},
+          {"id": "b", "text": "echo \"tekst\" >> faýl"},
+          {"id": "c", "text": "cat faýl >"},
+          {"id": "d", "text": "git log faýl"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Bir > täze faýl döredýär ýa-da bar bolan faýlyň mazmunyny çalyşýar; >> bolsa faýlyň soňuna goşýar.",
+        "section": "git",
+        "lesson_slug": "10-t-ze-fa-l-d-retmek",
+        "difficulty": "easy"
+      },
+      {
+        "id": "git-11",
+        "text": "Commit-e goşmak isleýän hello.py faýlyňyz bar. Ony staging meýdanyna geçirmek üçin näme ýazmaly?",
+        "options": [
+          {"id": "a", "text": "git commit hello.py"},
+          {"id": "b", "text": "git add hello.py"},
+          {"id": "c", "text": "git log hello.py"},
+          {"id": "d", "text": "git init hello.py"}
+        ],
+        "correct_answer": "b",
+        "explanation": "git add hello.py faýlyň häzirki mazmunyny staging meýdanyna alýar; ol entek commit döretmeýär.",
+        "section": "git",
+        "lesson_slug": "11-fa-ly-staging-e-go-mak-git-add",
+        "difficulty": "easy"
+      },
+      {
+        "id": "git-12",
+        "text": "Staging meýdanyndaky faýllary manyly habar bilen taryha ýazýan buýruk haýsy?",
+        "options": [
+          {"id": "a", "text": "git commit -m \"Salamlaşma goşuldy\""},
+          {"id": "b", "text": "git status -m \"Salamlaşma goşuldy\""},
+          {"id": "c", "text": "git add -m \"Salamlaşma goşuldy\""},
+          {"id": "d", "text": "git log -m \"Salamlaşma goşuldy\""}
+        ],
+        "correct_answer": "a",
+        "explanation": "git commit staging-däki mazmuny taryha ýazýar; -m commit düşündirişini buýruk setirinde berýär.",
+        "section": "git",
+        "lesson_slug": "12-ilkinji-commit",
+        "difficulty": "easy"
+      },
+      {
+        "id": "git-13",
+        "text": "Git-iň yzarlaýan hello.py faýlyna üýtgeşme girizip, täze README hem döretdiňiz. git status nämäni görkezmeli?",
+        "options": [
+          {"id": "a", "text": "Iki faýl hem unmodified"},
+          {"id": "b", "text": "hello.py modified, README untracked"},
+          {"id": "c", "text": "hello.py untracked, README modified"},
+          {"id": "d", "text": "Iki faýl hem staged"}
+        ],
+        "correct_answer": "b",
+        "explanation": "Git yzarlaýan üýtgedilen faýly modified, öň tanamaýan täze README faýlyny untracked diýip görkezýär.",
+        "section": "git",
+        "lesson_slug": "13-fa-ly-tgetmek-we-readme-go-mak",
+        "difficulty": "medium"
+      },
+      {
+        "id": "git-14",
+        "text": "hello.py we README faýllaryny bir gezekde saýlap, soňra commit etmek üçin dogry tertip haýsy?",
+        "options": [
+          {"id": "a", "text": "git commit hello.py README → git add ."},
+          {"id": "b", "text": "git add hello.py README → git commit -m \"README goşuldy\""},
+          {"id": "c", "text": "git log hello.py README → git commit"},
+          {"id": "d", "text": "git init hello.py README → git push"}
+        ],
+        "correct_answer": "b",
+        "explanation": "Bir git add buýrugy birnäçe faýly saýlap bilýär; commit soň saýlanan üýtgeşmeleri taryha ýazýar.",
+        "section": "git",
+        "lesson_slug": "14-birn-e-fa-ly-go-mak-we-commit-etmek",
+        "difficulty": "medium"
+      },
+      {
+        "id": "git-15",
+        "text": "Commit awtoryny, senesini we habaryny iň täzesinden başlap görmek üçin haýsy buýruk gerek?",
+        "options": [
+          {"id": "a", "text": "git status"},
+          {"id": "b", "text": "git log"},
+          {"id": "c", "text": "git init"},
+          {"id": "d", "text": "git config"}
+        ],
+        "correct_answer": "b",
+        "explanation": "git log commit-leriň taryhyny, şol sanda SHA, awtor, sene we habary görkezýär.",
+        "section": "git",
+        "lesson_slug": "15-commit-taryhyny-g-rmek-git-log",
+        "difficulty": "easy"
+      },
+      {
+        "id": "git-16",
+        "text": "Şahalaryň yzygiderligini çyzykly graf görnüşinde, commit başyna bir setir görmek isleýärsiňiz. Haýsy buýruk laýyk?",
+        "options": [
+          {"id": "a", "text": "git log --oneline --graph"},
+          {"id": "b", "text": "git status --graph"},
+          {"id": "c", "text": "git branch --oneline"},
+          {"id": "d", "text": "git show --graph"}
+        ],
+        "correct_answer": "a",
+        "explanation": "--oneline her commit-i gysga setirde görkezýär, --graph şahalaryň taryhyny grafiki çyzyklar bilen görkezýär.",
+        "section": "git",
+        "lesson_slug": "16-gysga-we-grafikli-taryh",
+        "difficulty": "medium"
+      },
+      {
+        "id": "git-17",
+        "text": "Köne commit-iň faýllaryny diňe gözden geçirmek üçin log-daky gysga SHA bilen haýsy hereket edilýär?",
+        "options": [
+          {"id": "a", "text": "git checkout <SHA>"},
+          {"id": "b", "text": "git reset --hard <SHA>"},
+          {"id": "c", "text": "git add <SHA>"},
+          {"id": "d", "text": "git merge <SHA>"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Sapak git checkout <SHA>-nyň köne commit-iň faýllaryny detached HEAD ýagdaýynda görkezýändigini düşündirýär. reset --hard bolsa şahany we faýllary yzyna gaýtaryp üýtgedýär.",
+        "section": "git",
+        "lesson_slug": "17-ki-commit-lere-seretmek",
+        "difficulty": "medium"
+      },
+      {
+        "id": "git-18",
+        "text": "Detached HEAD ýagdaýyndan esasy şaha gaýdyp, iň täze iş ýagdaýyna geçmek üçin haýsy buýruk ulanylýar?",
+        "options": [
+          {"id": "a", "text": "git checkout main"},
+          {"id": "b", "text": "git reset --hard HEAD~1"},
+          {"id": "c", "text": "git branch"},
+          {"id": "d", "text": "git log main"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git checkout main esasy şaha geçirýär. Sapakda köne repozitoriýalarda master adynyň hem ulanylyp bilinjekdigi bellenýär.",
+        "section": "git",
+        "lesson_slug": "18-so-ky-commit-e-ga-tmak",
+        "difficulty": "easy"
+      },
+      {
+        "id": "git-19",
+        "text": "Soňky commit-i we onuň yzarlaýan faýllardaky üýtgeşmelerini ýok edip, bir öňki commit-e dolanmak isleýärsiňiz. Haýsy buýruk muny edýär we esasy töwekgelçiligi näme?",
+        "options": [
+          {"id": "a", "text": "git reset --hard HEAD~1; soňky commit we ýazylmadyk iş ýitip biler"},
+          {"id": "b", "text": "git reset HEAD~1; diňe status görkezýär"},
+          {"id": "c", "text": "git checkout main; commit taryhyny pozýar"},
+          {"id": "d", "text": "git log HEAD~1; faýllary öçürýär"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git reset --hard HEAD~1 şahany öňki commit-e geçirýär we yzarlaýan faýllary hem şol ýagdaýa getirýär. Sapak bu amaly howply we ýitgi döredip biljek diýip duýdurýar.",
+        "section": "git",
+        "lesson_slug": "19-so-ky-commit-leri-doly-rmek",
+        "difficulty": "hard"
+      },
+      {
+        "id": "git-20",
+        "text": "README faýlynyň adyny üýtgedip, bu üýtgeşmäni bir wagtda staging-e almak isleýärsiňiz. Iň göni Git usuly haýsy?",
+        "options": [
+          {"id": "a", "text": "mv README README.md"},
+          {"id": "b", "text": "git mv README README.md"},
+          {"id": "c", "text": "git add README README.md"},
+          {"id": "d", "text": "git checkout README.md"}
+        ],
+        "correct_answer": "b",
+        "explanation": "git mv faýlyň adyny üýtgedýär we üýtgeşmäni staging-e goşýar. Adaty mv ulanylanda Git köne we täze atlaryň üýtgeşmelerini aýratyn saýlamaly bolýar.",
+        "section": "git",
+        "lesson_slug": "20-fa-ly-adyny-tgetmek",
+        "difficulty": "medium"
+      },
+      {
+        "id": "git-21",
+        "text": "Yzarlanýan message.txt faýlyny öçürmek we öçürilmegini commit-e taýýarlamak üçin näme etmeli?",
+        "options": [
+          {"id": "a", "text": "git rm message.txt, soňra git commit"},
+          {"id": "b", "text": "git reset message.txt"},
+          {"id": "c", "text": "git log -- message.txt"},
+          {"id": "d", "text": "git branch -d message.txt"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git rm iş papkasyndaky faýly pozýar we pozulmagyny staging-e goşýar; soň commit etmek gerek.",
+        "section": "git",
+        "lesson_slug": "21-fa-ly-rmek",
+        "difficulty": "medium"
+      },
+      {
+        "id": "git-22",
+        "text": "Taslamada döredilýän ähli .log faýllarynyň git status-da görünmezligi we git add . bilen goşulmazlygy üçin näme etmeli?",
+        "options": [
+          {"id": "a", "text": ".gitignore içine *.log ýazyp, .gitignore faýlyny commit etmeli"},
+          {"id": "b", "text": "Her .log faýly üçin git reset işletmeli"},
+          {"id": "c", "text": "git log -- *.log işletmeli"},
+          {"id": "d", "text": "Faýllary staged edip, commit etmeli"}
+        ],
+        "correct_answer": "a",
+        "explanation": ".gitignore içindäki *.log nusgasy .log bilen gutarýan yzarlanmaýan faýllary äsgermezlik edýär. Ignore düzgüniniň topar bilen paýlaşylmagy üçin .gitignore-yň özüni commit etmeli.",
+        "section": "git",
+        "lesson_slug": "22-k-bir-fa-llary-sgermezlik-etmek-gitignore",
+        "difficulty": "hard"
+      },
+      {
+        "id": "git-23",
+        "text": "Esasy işi üýtgetmezden feature işi üçin täze şaha döredip, derrew şol şahada işlemek üçin haýsy buýruk amatly?",
+        "options": [
+          {"id": "a", "text": "git branch feature"},
+          {"id": "b", "text": "git checkout -b feature"},
+          {"id": "c", "text": "git log feature"},
+          {"id": "d", "text": "git merge feature"}
+        ],
+        "correct_answer": "b",
+        "explanation": "git checkout -b feature täze şaha döredip, şol şaha geçirýär. git branch feature diňe döredýär, şol ýerde galýar.",
+        "section": "git",
+        "lesson_slug": "23-ahalar-branch",
+        "difficulty": "medium"
+      },
+      {
+        "id": "git-24",
+        "text": "feature şahasy taýýar. Şol üýtgeşmeleri main-e goşmagyň dogry yzygiderliligi haýsy?",
+        "options": [
+          {"id": "a", "text": "git merge main → git checkout feature"},
+          {"id": "b", "text": "git checkout main → git merge feature"},
+          {"id": "c", "text": "git checkout feature → git init main"},
+          {"id": "d", "text": "git reset main → git branch feature"}
+        ],
+        "correct_answer": "b",
+        "explanation": "Ilki üýtgeşmeleri kabul etjek main şaha geçilýär, soň git merge feature bilen feature taryhy birleşdirilýär.",
+        "section": "git",
+        "lesson_slug": "24-ahalary-birle-dirmek-merge",
+        "difficulty": "medium"
+      }
+    ]
+  },
+  "github": {
+    "title": "Test Your GitHub Knowledge",
+    "duration_seconds_per_question": 30,
+    "questions": [
+      {
+        "id": "github-01",
+        "text": "Git bilen GitHub-yň tapawudyny haýsy jogap dogry düşündirýär?",
+        "options": [
+          {"id": "a", "text": "Git wersiýa gözegçilik guraly; GitHub bolsa Git repozitoriýalaryny paýlaşmak we hyzmatdaşlyk etmek üçin internet hyzmaty"},
+          {"id": "b", "text": "GitHub kompýuterdäki Git-iň başga ady"},
+          {"id": "c", "text": "Git diňe GitHub-a girýän parol dolandyryjysy"},
+          {"id": "d", "text": "Ikisi hem diňe web sahypa ýerleşdirmek üçin ulanylýar"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Giriş sapagynda Git ýerli faýllaryň wersiýalaryny dolandyrýar, GitHub bolsa repozitoriýalary internetde paýlaşmaga we bilelikde işlemäge hyzmat edýär diýilýär.",
+        "section": "github",
+        "lesson_slug": "giris",
+        "difficulty": "easy"
+      },
+      {
+        "id": "github-02",
+        "text": "Git-de user.name näme üçin ulanylýar?",
+        "options": [
+          {"id": "a", "text": "GitHub-a giriş hasabynyň paroly hökmünde"},
+          {"id": "b", "text": "Commit taryhynda awtoryň adyny görkezmek üçin"},
+          {"id": "c", "text": "Remote URL-ni bellemek üçin"},
+          {"id": "d", "text": "GitHub repo döretmek üçin"}
+        ],
+        "correct_answer": "b",
+        "explanation": "Sapak user.name-i commit awtorynyň ady diýip kesgitleýär; ol GitHub giriş ady ýa-da hasap däl.",
+        "section": "github",
+        "lesson_slug": "config-name",
+        "difficulty": "easy"
+      },
+      {
+        "id": "github-03",
+        "text": "Commit awtory bilen baglanyşdyrylýan e-poçtany global bellemek üçin haýsy buýruk ulanylýar?",
+        "options": [
+          {"id": "a", "text": "git config --global user.email \"aman@example.com\""},
+          {"id": "b", "text": "gh auth login --email aman@example.com"},
+          {"id": "c", "text": "git remote add user.email aman@example.com"},
+          {"id": "d", "text": "git commit --global user.email"}
+        ],
+        "correct_answer": "a",
+        "explanation": "user.email her commit bilen baglanyşdyrylýan awtor e-poçtasy; --global sazlamany ähli ýerli taslamalara ulanýar.",
+        "section": "github",
+        "lesson_slug": "config-email",
+        "difficulty": "easy"
+      },
+      {
+        "id": "github-04",
+        "text": "git config --global color.ui auto sazlamasynyň maksady näme?",
+        "options": [
+          {"id": "a", "text": "Ähli commit-leri awtomatik merge etmek"},
+          {"id": "b", "text": "Git çykyşynda reňki terminal mümkinçiliklerine görä görkezmek"},
+          {"id": "c", "text": "GitHub-da awtomatik reňkli tema açmak"},
+          {"id": "d", "text": "Faýllary reňk boýunça sortlamak"}
+        ],
+        "correct_answer": "b",
+        "explanation": "color.ui auto Git çykyşyny terminalyň goldawyna görä reňkli edýär; GitHub hasabynyň temasyny üýtgetmeýär.",
+        "section": "github",
+        "lesson_slug": "config-color",
+        "difficulty": "easy"
+      },
+      {
+        "id": "github-05",
+        "text": "Taslamanyň papkasynda git init işletmek bilen näme bolýar?",
+        "options": [
+          {"id": "a", "text": "GitHub-da uzakdaky repo awtomatik döredilýär"},
+          {"id": "b", "text": "Häzirki papka ýerli Git repozitoriýasyna öwrülýär; faýllary commit etmek üçin add we commit henizem gerek"},
+          {"id": "c", "text": "Papka internetden klonlanýar"},
+          {"id": "d", "text": "Ähli faýllar awtomatik GitHub-a push edilýär"}
+        ],
+        "correct_answer": "b",
+        "explanation": "git init diňe ýerli repozitoriýany başlaýar. Ol GitHub-da repo döretmeýär, commit hem etmeýär.",
+        "section": "github",
+        "lesson_slug": "init",
+        "difficulty": "easy"
+      },
+      {
+        "id": "github-06",
+        "text": "Toparyň eýýäm GitHub-da bar bolan taslamasyny faýllary we taryhy bilen täze ýerli papka almak üçin haýsy buýruk gerek?",
+        "options": [
+          {"id": "a", "text": "git init"},
+          {"id": "b", "text": "git clone [url]"},
+          {"id": "c", "text": "git branch"},
+          {"id": "d", "text": "git config --list"}
+        ],
+        "correct_answer": "b",
+        "explanation": "git clone uzakdaky repozitoriýanyň faýllaryny we taryhyny göçürýär hem origin remote baglanyşygyny döredýär.",
+        "section": "github",
+        "lesson_slug": "clone",
+        "difficulty": "easy"
+      },
+      {
+        "id": "github-07",
+        "text": "Faýllaryň untracked, modified ýa-da indiki commit üçin saýlanan ýagdaýyny üýtgetmezden barlamak üçin näme etmeli?",
+        "options": [
+          {"id": "a", "text": "git status"},
+          {"id": "b", "text": "git commit"},
+          {"id": "c", "text": "git push"},
+          {"id": "d", "text": "git merge"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git status iş papkasynyň we staging meýdanynyň ýagdaýyny görkezýär, faýllary üýtgetmeýär.",
+        "section": "github",
+        "lesson_slug": "status",
+        "difficulty": "easy"
+      },
+      {
+        "id": "github-08",
+        "text": "git add README.md buýrugy bilen saýlanan mazmun haçan commit-e girer?",
+        "options": [
+          {"id": "a", "text": "GitHub-a giriş edilende awtomatik"},
+          {"id": "b", "text": "Şol add wagtyndaky mazmun staging-e girýär; soň faýl täzeden üýtgedilse, täze üýtgeşmäni hem add etmeli"},
+          {"id": "c", "text": "Git add faýly bada-bat uzakdaky repo-a iberýär"},
+          {"id": "d", "text": "Git add faýlyň üýtgeşmelerini hemişelik yzyna gaýtarýar"}
+        ],
+        "correct_answer": "b",
+        "explanation": "git add faýlyň hut häzirki ýagdaýyny staging-e alýar. Soňraky redaktirleme öz-özünden saýlanmaýar.",
+        "section": "github",
+        "lesson_slug": "add",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-09",
+        "text": "README.md staging-de, ýöne üýtgeşmeleri iş papkasynda saklamak isleýärsiňiz. Haýsy buýruk ony diňe saýlawdan çykarýar?",
+        "options": [
+          {"id": "a", "text": "git reset README.md"},
+          {"id": "b", "text": "git reset --hard README.md"},
+          {"id": "c", "text": "git rm README.md"},
+          {"id": "d", "text": "git checkout -- README.md"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Sapakdaky git reset [file] staging-den aýyrýar, iş papkasyndaky mazmuny saklaýar. --hard bilen garyşdyrmaly däl.",
+        "section": "github",
+        "lesson_slug": "reset-file",
+        "difficulty": "hard"
+      },
+      {
+        "id": "github-10",
+        "text": "Iş papkasynda add edilmedik üýtgeşmeleri staging-e goşmazdan öň görmek üçin haýsy buýruk ulanylýar?",
+        "options": [
+          {"id": "a", "text": "git diff"},
+          {"id": "b", "text": "git diff --staged"},
+          {"id": "c", "text": "git status --commit"},
+          {"id": "d", "text": "git log"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git diff iş papkasy bilen staging meýdanynyň arasyndaky, entek add edilmedik tapawutlary görkezýär.",
+        "section": "github",
+        "lesson_slug": "diff",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-11",
+        "text": "Commit-e girjek staged üýtgeşmeleri soňky commit bilen deňeşdirip gözden geçirmek üçin haýsy buýruk dogry?",
+        "options": [
+          {"id": "a", "text": "git diff"},
+          {"id": "b", "text": "git diff --staged"},
+          {"id": "c", "text": "git status --staged"},
+          {"id": "d", "text": "git show --staged"}
+        ],
+        "correct_answer": "b",
+        "explanation": "git diff --staged staging meýdanyny soňky commit bilen deňeşdirýär. git diff bolsa add edilmedik üýtgeşmeleri görkezýär.",
+        "section": "github",
+        "lesson_slug": "diff-staged",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-12",
+        "text": "git commit -m bilen döredilen commit nirede saklanýar?",
+        "options": [
+          {"id": "a", "text": "Diňe GitHub-da; ýerli taryh üýtgemeýär"},
+          {"id": "b", "text": "Ilki ýerli Git taryhynda; uzakdaky GitHub-a ibermek üçin push gerek"},
+          {"id": "c", "text": "Diňe staging meýdanynda"},
+          {"id": "d", "text": "GitHub Issue hökmünde"}
+        ],
+        "correct_answer": "b",
+        "explanation": "Commit staging-däki mazmuny ýerli taryha ýazýar; commit öz-özünden GitHub-a iberilmeýär.",
+        "section": "github",
+        "lesson_slug": "commit",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-13",
+        "text": "git branch buýrugynyň hiç hili argument bolmazdan edýän işi haýsy?",
+        "options": [
+          {"id": "a", "text": "Täze branch döredip, oňa geçmek"},
+          {"id": "b", "text": "Ýerli şahalaryň sanawyny we häzirki şahany görkezmek"},
+          {"id": "c", "text": "GitHub-da pull request döretmek"},
+          {"id": "d", "text": "Şahalary merge etmek"}
+        ],
+        "correct_answer": "b",
+        "explanation": "git branch ýerli şahalaryň sanawyny görkezýär; * häzirki şahany belleýär. Bu diňe sanaw buýrugy.",
+        "section": "github",
+        "lesson_slug": "branch-list",
+        "difficulty": "easy"
+      },
+      {
+        "id": "github-14",
+        "text": "git branch synag işletdiňiz, ýöne terminal henizem main şahasynda. Näme boldy?",
+        "options": [
+          {"id": "a", "text": "Bu buýruk diňe täze şaha döretdi, geçmek üçin git checkout synag gerek"},
+          {"id": "b", "text": "Şaha döredilmedi; git branch diňe GitHub-da işleýär"},
+          {"id": "c", "text": "synag şahasyna geçdiňiz"},
+          {"id": "d", "text": "Ähli commit-ler main-den pozuldy"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git branch [name] häzirki commit-den täze şaha döredýär, ýöne şol şahany işjeň etmeýär.",
+        "section": "github",
+        "lesson_slug": "branch-create",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-15",
+        "text": "Bar bolan synag şahasyna geçmek üçin haýsy buýruk ulanylýar?",
+        "options": [
+          {"id": "a", "text": "git checkout synag"},
+          {"id": "b", "text": "git branch synag"},
+          {"id": "c", "text": "git remote synag"},
+          {"id": "d", "text": "git commit synag"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git checkout [branch] iş ýoluny çalyşýar we şol şahanyň commitindäki faýllary iş papkasyna getirýär.",
+        "section": "github",
+        "lesson_slug": "checkout",
+        "difficulty": "easy"
+      },
+      {
+        "id": "github-16",
+        "text": "synag şahasynyň taryhyny main-e birleşdirmekçi. Häzirki wagtda synag şahasynyň üstünde işleýärsiňiz. Dogry yzygiderlilik?",
+        "options": [
+          {"id": "a", "text": "git merge main → git checkout synag"},
+          {"id": "b", "text": "git checkout main → git merge synag"},
+          {"id": "c", "text": "git push synag → git init main"},
+          {"id": "d", "text": "git reset synag → git branch main"}
+        ],
+        "correct_answer": "b",
+        "explanation": "Merge ediljek şaha kabul ediji şahadyr: ilki main-e geçip, soň synag-y birleşdirilýär. Şol bir faýlyň bir bölegi iki tarapdan üýtgese konflikt döräp biler.",
+        "section": "github",
+        "lesson_slug": "merge",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-17",
+        "text": "Häzirki şahadan elýeterli commit-leriň awtoryny, habaryny we taryhyny görmek üçin haýsy buýruk ulanylýar?",
+        "options": [
+          {"id": "a", "text": "git log"},
+          {"id": "b", "text": "git status"},
+          {"id": "c", "text": "git remote"},
+          {"id": "d", "text": "git add"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git log commit SHA, awtor, senesi we habary bilen commit taryhyny görkezýär.",
+        "section": "github",
+        "lesson_slug": "log",
+        "difficulty": "easy"
+      },
+      {
+        "id": "github-18",
+        "text": "Täze ýerli repozitoriýany GitHub-daky repoga baglamak üçin salgyny origin ady bilen belläp, faýl ibermän sazlaýan buýruk haýsy?",
+        "options": [
+          {"id": "a", "text": "git remote add origin [url]"},
+          {"id": "b", "text": "git push origin [url]"},
+          {"id": "c", "text": "git clone origin"},
+          {"id": "d", "text": "gh repo create origin"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git remote add remote salgysyny lakam bilen saklaýar; bu baglanyşygy sazlaýar, ýöne commit-leri push etmeýär.",
+        "section": "github",
+        "lesson_slug": "remote-add",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-19",
+        "text": "GitHub-daky täze commit-leri ýerli repo-a alman, häzirki branch ýa-da iş faýllaryny birleşdirmän öňünden gözden geçirmek isleýärsiňiz. Haýsy buýruk?",
+        "options": [
+          {"id": "a", "text": "git fetch origin"},
+          {"id": "b", "text": "git pull"},
+          {"id": "c", "text": "git push origin main"},
+          {"id": "d", "text": "git merge origin/main"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git fetch uzakdaky branch/commit maglumatyny alýar, emma işjeň branch-a birleşdirmeýär. Gözden soňra aýratyn merge edip bolýar.",
+        "section": "github",
+        "lesson_slug": "fetch",
+        "difficulty": "hard"
+      },
+      {
+        "id": "github-20",
+        "text": "git fetch origin bilen maglumatlary alyp bolduňyz. Şol alnan origin/main taryhyny häzirki ýerli şaha goşmak üçin näme etmeli?",
+        "options": [
+          {"id": "a", "text": "git merge origin/main"},
+          {"id": "b", "text": "git remote add origin/main"},
+          {"id": "c", "text": "git reset origin"},
+          {"id": "d", "text": "git clone origin/main"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git merge origin/main fetch bilen eýýäm alnan uzakdaky şahany häzirki şaha birleşdirýär.",
+        "section": "github",
+        "lesson_slug": "merge-remote",
+        "difficulty": "hard"
+      },
+      {
+        "id": "github-21",
+        "text": "Commit edilen ýerli main üýtgeşmelerini GitHub-daky origin remote-a ibermek üçin näme etmeli?",
+        "options": [
+          {"id": "a", "text": "git push origin main"},
+          {"id": "b", "text": "git fetch origin"},
+          {"id": "c", "text": "git remote add origin main"},
+          {"id": "d", "text": "git status origin main"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git push origin main ýerli main şahanyň commit-lerini origin uzakdaky repozitoriýasyna iberýär. Staging ýa-da commit edilmedik üýtgeşmeler push edilmeýär.",
+        "section": "github",
+        "lesson_slug": "push",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-22",
+        "text": "Toparyň uzakdaky üýtgeşmelerini häzirki şaha alyp, adaty sazlamada birleşdirmek üçin haýsy buýruk ulanylýar?",
+        "options": [
+          {"id": "a", "text": "git pull"},
+          {"id": "b", "text": "git fetch"},
+          {"id": "c", "text": "git push"},
+          {"id": "d", "text": "git remote -v"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Sapakda pull häzirki şaha yzarlaýan uzakdaky branch-dan fetch edip, soň adaty ýagdaýda merge edýär diýip düşündirilýär.",
+        "section": "github",
+        "lesson_slug": "pull",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-23",
+        "text": "Yzarlanýan README.md faýlyny iş papkasyndan pozup, pozulmagyny commit-e taýýarlamak üçin haýsy buýruk?",
+        "options": [
+          {"id": "a", "text": "git rm README.md"},
+          {"id": "b", "text": "git reset README.md"},
+          {"id": "c", "text": "git log README.md"},
+          {"id": "d", "text": "git branch -d README.md"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git rm faýly aýyrýar we pozulmagyny staging meýdanyna goşýar; soň commit edilmeli.",
+        "section": "github",
+        "lesson_slug": "rm",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-24",
+        "text": "Yzarlanýan README.md faýlyny GOLLANMA.md diýip atlandyryp, adyň üýtgemesini commit-e saýlamak üçin haýsy buýruk?",
+        "options": [
+          {"id": "a", "text": "git mv README.md GOLLANMA.md"},
+          {"id": "b", "text": "git reset README.md"},
+          {"id": "c", "text": "git show README.md"},
+          {"id": "d", "text": "git merge GOLLANMA.md"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git mv faýly täze ada geçirýär we üýtgeşmäni staging-e saýlaýar.",
+        "section": "github",
+        "lesson_slug": "mv",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-25",
+        "text": "Taryhda faýl at çalşygyny tanap, commit başyna üýtgän faýllar we setirleriň gysga jemini görmek üçin haýsy buýruk?",
+        "options": [
+          {"id": "a", "text": "git log --stat -M"},
+          {"id": "b", "text": "git status --rename"},
+          {"id": "c", "text": "git diff --stat -M"},
+          {"id": "d", "text": "git branch --stat"}
+        ],
+        "correct_answer": "a",
+        "explanation": "--stat üýtgeşmeleriň jemini görkezýär, -M mazmuny meňzeş faýllaryň at çalşygyny tanamaga kömek edýär.",
+        "section": "github",
+        "lesson_slug": "log-stat",
+        "difficulty": "hard"
+      },
+      {
+        "id": "github-26",
+        "text": "Başga şaha geçmeli, emma yzarlaýan faýllardaky ýazylmadyk üýtgeşmeleri commit etmek islemeýärsiňiz. Olary wagtlaýyn goýmak üçin näme etmeli?",
+        "options": [
+          {"id": "a", "text": "git stash"},
+          {"id": "b", "text": "git reset --hard"},
+          {"id": "c", "text": "git clean -f"},
+          {"id": "d", "text": "git push"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git stash yzarlaýan faýllaryň ýazylmadyk we staged üýtgeşmelerini wagtlaýyn saklaýar. Ol commit däl we push bilen iberilmeýär.",
+        "section": "github",
+        "lesson_slug": "stash",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-27",
+        "text": "Saklanan stash ýazgylaryny täze ýazgyny ulanmazdan görmek üçin haýsy buýruk gerek?",
+        "options": [
+          {"id": "a", "text": "git stash list"},
+          {"id": "b", "text": "git stash pop"},
+          {"id": "c", "text": "git stash drop"},
+          {"id": "d", "text": "git stash apply"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git stash list saklanan ýazgylaryň sanawyny görkezýär; sanawy görmek üýtgeşmeleri yzyna getirmeýär.",
+        "section": "github",
+        "lesson_slug": "stash-list",
+        "difficulty": "easy"
+      },
+      {
+        "id": "github-28",
+        "text": "Iň täze stash-i iş papkasyna gaýtaryp, üstünlikli bolsa sanawdan hem aýyrmak üçin näme etmeli?",
+        "options": [
+          {"id": "a", "text": "git stash pop"},
+          {"id": "b", "text": "git stash list"},
+          {"id": "c", "text": "git stash drop"},
+          {"id": "d", "text": "git reset --hard"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git stash pop üýtgeşmeleri yzyna getirýär we üstünlikli ulanylanda stash ýazgyny aýyrýar. drop bolsa işi yzyna getirmän pozýar.",
+        "section": "github",
+        "lesson_slug": "stash-pop",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-29",
+        "text": "Stash ýazgysynyň mazmuny indi gerek däl; iş faýllaryna gaýtarman sanawdan aýyrmak üçin haýsy buýruk?",
+        "options": [
+          {"id": "a", "text": "git stash drop"},
+          {"id": "b", "text": "git stash pop"},
+          {"id": "c", "text": "git stash list"},
+          {"id": "d", "text": "git stash"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git stash drop stash ýazgyny ulanmazdan aýyrýar, şonuň üçin ilki git stash list bilen dogry ýazgyny barlamak maslahat berilýär.",
+        "section": "github",
+        "lesson_slug": "stash-drop",
+        "difficulty": "hard"
+      },
+      {
+        "id": "github-30",
+        "text": "Häzirki synag şahasynyň commit-lerini main-iň soňky commit-leriniň üstüne täzeden ýerleşdirmek üçin haýsy buýruk ulanylýar?",
+        "options": [
+          {"id": "a", "text": "git rebase main"},
+          {"id": "b", "text": "git merge main"},
+          {"id": "c", "text": "git fetch main"},
+          {"id": "d", "text": "git reset --hard main"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git rebase main häzirki şahanyň özboluşly commit-lerini main-iň soňuna täzeden ulanýar; commit SHA-lary üýtgeýär. Paýlaşylan taryhy topar bilen ylalaşman rebase etmeli däl.",
+        "section": "github",
+        "lesson_slug": "rebase",
+        "difficulty": "hard"
+      },
+      {
+        "id": "github-31",
+        "text": "Soňky commit-i aýryp, yzarlaýan faýllary hem onuň öňki ýagdaýyna getirýän buýruk haýsy? Näme üçin seresap bolmaly?",
+        "options": [
+          {"id": "a", "text": "git reset --hard HEAD~1; ýazylmadyk üýtgeşmeler hem ýitip biler"},
+          {"id": "b", "text": "git reset HEAD~1; diňe faýl sanawyny görkezýär"},
+          {"id": "c", "text": "git status HEAD~1; taryhy öçürýär"},
+          {"id": "d", "text": "git stash HEAD~1; remote-ny pozýar"}
+        ],
+        "correct_answer": "a",
+        "explanation": "--hard şahany, staging-i we yzarlaýan faýllary görkezilen commit-e geçirýär; ýazylmadyk iş ýitip biler.",
+        "section": "github",
+        "lesson_slug": "reset-hard",
+        "difficulty": "hard"
+      },
+      {
+        "id": "github-32",
+        "text": "main-de ýok, ýöne synag şahasynda bar bolan commit-leri görmek üçin haýsy argument tertibi ulanylýar?",
+        "options": [
+          {"id": "a", "text": "git log main..synag"},
+          {"id": "b", "text": "git log synag..main"},
+          {"id": "c", "text": "git diff main...synag"},
+          {"id": "d", "text": "git branch main synag"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git log branchB..branchA branchA-da bar, branchB-de ýok commit-leri görkezýär. Şonuň üçin main..synag diňe synag şahasynyň commit-lerini görkezýär.",
+        "section": "github",
+        "lesson_slug": "log-range",
+        "difficulty": "hard"
+      },
+      {
+        "id": "github-33",
+        "text": "README.md faýlynyň häzirki we öňki ady boýunça taryhyny yzarlamak üçin haýsy buýruk gerek?",
+        "options": [
+          {"id": "a", "text": "git log --follow README.md"},
+          {"id": "b", "text": "git log --stat README.md"},
+          {"id": "c", "text": "git show README.md"},
+          {"id": "d", "text": "git diff --follow README.md"}
+        ],
+        "correct_answer": "a",
+        "explanation": "--follow bir faýlyň commit taryhyna at çalşygyny tanap dowam edýär.",
+        "section": "github",
+        "lesson_slug": "log-follow",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-34",
+        "text": "Iki şahanyň umumy başlangyç commit-inden bäri diňe synag şahasynyň goşan üýtgeşmelerini gözden geçirmek üçin haýsy buýruk?",
+        "options": [
+          {"id": "a", "text": "git diff main...synag"},
+          {"id": "b", "text": "git log main..synag"},
+          {"id": "c", "text": "git diff synag..main"},
+          {"id": "d", "text": "git merge main...synag"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git diff branchB...branchA üç nokat bilen umumy başlangyçdan branchA-nyň soňky ýagdaýyna çenli tapawudy görkezýär.",
+        "section": "github",
+        "lesson_slug": "diff-branches",
+        "difficulty": "hard"
+      },
+      {
+        "id": "github-35",
+        "text": "Häzirki commit-iň awtoryny, commit habaryny we şol commit girizen tapawutlary diňe görmek üçin haýsy buýruk amatly?",
+        "options": [
+          {"id": "a", "text": "git show HEAD"},
+          {"id": "b", "text": "git checkout HEAD"},
+          {"id": "c", "text": "git reset --hard HEAD"},
+          {"id": "d", "text": "git add HEAD"}
+        ],
+        "correct_answer": "a",
+        "explanation": "git show HEAD häzirki commit-iň jikme-jikliklerini görkezýär, ýöne commit-e geçmeýär we faýllary üýtgetmeýär.",
+        "section": "github",
+        "lesson_slug": "show",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-36",
+        "text": "Kompýuteriňizdäki ähli ýerli repozitoriýalarda *.notes faýllaryny görmezlik üçin haýsy sazlama ulanylýar?",
+        "options": [
+          {"id": "a", "text": "git config --global core.excludesfile [file]"},
+          {"id": "b", "text": "git config user.name *.notes"},
+          {"id": "c", "text": "git remote add excludesfile"},
+          {"id": "d", "text": "Her repo üçin git rm *.notes"}
+        ],
+        "correct_answer": "a",
+        "explanation": "core.excludesfile ähli ýerli repozitoriýalar üçin umumy ignore nusgalaryny görkezýär; eýýäm yzarlanýan faýly taryhdan aýyrmaýar.",
+        "section": "github",
+        "lesson_slug": "excludesfile",
+        "difficulty": "hard"
+      },
+      {
+        "id": "github-37",
+        "text": "Taslamanyň ähli topar agzalary üçin logs/, *.notes we pattern*/ nusgalaryny äsgermezlik etmek üçin dogry çözgüt haýsy?",
+        "options": [
+          {"id": "a", "text": "Bu nusgalary taslamanyň .gitignore faýlyna ýazyp, şol faýly commit etmek"},
+          {"id": "b", "text": "Her okuwçynyň global Git sazlamasyna aýratyn faýl goşmak"},
+          {"id": "c", "text": "git reset --hard işletmek"},
+          {"id": "d", "text": "GitHub repo-dan faýllary el bilen gizlemek"}
+        ],
+        "correct_answer": "a",
+        "explanation": ".gitignore taslama derejesindäki nusgalary topar bilen paýlaşýar, faýlyň özi hem add we commit edilmelidir. Eýýäm yzarlanýan faýla ignore düzgüniniň täsiri ýok.",
+        "section": "github",
+        "lesson_slug": "gitignore",
+        "difficulty": "hard"
+      },
+      {
+        "id": "github-38",
+        "text": "GitHub-da täze public django-study-tracker-demo repozitoriýasyny düşündiriş bilen döretmek üçin tapgyrda haýsy CLI buýrugy görkezildi?",
+        "options": [
+          {"id": "a", "text": "gh repo create django-study-tracker-demo --public --description \"Git and GitHub training project\""},
+          {"id": "b", "text": "git init django-study-tracker-demo --public"},
+          {"id": "c", "text": "gh issue create django-study-tracker-demo"},
+          {"id": "d", "text": "git remote add --public django-study-tracker-demo"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Diploma tapgyry 2-de gh repo create bilen public repo we description döredilýär. Git remote add bolsa eýýäm bar bolan remote salgysyny ýerli repoga baglaýar.",
+        "section": "github",
+        "lesson_slug": "tapgyr-2-github-sazlamak",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-39",
+        "text": "Session model + admin aýratyn işini feature belligi we v0.1.0 milestone bilen yzarlamak üçin GitHub-da näme döretmeli?",
+        "options": [
+          {"id": "a", "text": "gh issue create --title \"Session model + admin\" --label \"feature\" --milestone \"v0.1.0\""},
+          {"id": "b", "text": "git branch --milestone v0.1.0"},
+          {"id": "c", "text": "gh pr review --label feature"},
+          {"id": "d", "text": "git tag issue/v0.1.0"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Tapgyr 3 issue-leri aýratyn funksiýa işlerini yzarlamak üçin, label we milestone bilen döretmegi görkezýär.",
+        "section": "github",
+        "lesson_slug": "tapgyr-3-issues-we-shahalar",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-40",
+        "text": "Iş taýýar bolanda PR açyp, merge edilende degişli issue-y ýapjak baglanyşygy goşmak üçin haýsy çözgüt ulanylýar?",
+        "options": [
+          {"id": "a", "text": "gh pr create bilen body içine Closes #1 ýazmak"},
+          {"id": "b", "text": "git commit bilen issue-yň adyny bermek"},
+          {"id": "c", "text": "git fetch #1"},
+          {"id": "d", "text": "gh issue close --pr"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Tapgyr 4-de PR beýanyndaky Closes #N degişli issue-y PR merge edilende awtomatik ýapyljak edip baglanyşdyrýar.",
+        "section": "github",
+        "lesson_slug": "tapgyr-4-pr-code-review",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-41",
+        "text": "Häzirki pull request-i terminalda görüp, onuň bilen baglanyşykly CI barlaglarynyň ýagdaýyny barlamak üçin haýsy buýruklar görkezildi?",
+        "options": [
+          {"id": "a", "text": "gh pr view we gh pr checks"},
+          {"id": "b", "text": "git log we git status"},
+          {"id": "c", "text": "gh repo view we gh issue list"},
+          {"id": "d", "text": "git diff we git branch"}
+        ],
+        "correct_answer": "a",
+        "explanation": "gh pr view häzirki branch-iň pull request maglumatyny, gh pr checks bolsa PR bilen baglanyşykly CI we beýleki checks netijelerini görkezýär.",
+        "section": "github",
+        "lesson_slug": "tapgyr-4-pr-code-review",
+        "difficulty": "easy"
+      },
+      {
+        "id": "github-42",
+        "text": "PR-i gözden geçirip, üýtgeşmeleri makullamak üçin haýsy buýruk görkezildi?",
+        "options": [
+          {"id": "a", "text": "gh pr review --approve"},
+          {"id": "b", "text": "gh pr checks --approve"},
+          {"id": "c", "text": "git merge --approve"},
+          {"id": "d", "text": "gh issue approve"}
+        ],
+        "correct_answer": "a",
+        "explanation": "gh pr review --approve häzirki pull request-iň gözden geçirilmesini tassyklaýar diýip belleýär.",
+        "section": "github",
+        "lesson_slug": "tapgyr-4-pr-code-review",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-43",
+        "text": "Iş akymy üç merge strategiýasyny hakyky ýagdaýlara görä paýlamagy maslahat berýär. Bular haýsylar?",
+        "options": [
+          {"id": "a", "text": "Merge commit, squash, rebase-and-merge"},
+          {"id": "b", "text": "Fetch, pull, push"},
+          {"id": "c", "text": "Issue, label, milestone"},
+          {"id": "d", "text": "Create, review, close"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Tapgyr 4 pull request-leri merge commit, squash ýa-da rebase-and-merge strategiýalarynyň biri bilen birleşdirmegi görkezýär.",
+        "section": "github",
+        "lesson_slug": "tapgyr-4-pr-code-review",
+        "difficulty": "hard"
+      },
+      {
+        "id": "github-44",
+        "text": "README-daky şol bir setirde iki şaha dürli üýtgeşme girizip, merge konflikti döredi. Konflikti çözmegi goýup, merge prosesini bes etmek üçin näme etmeli?",
+        "options": [
+          {"id": "a", "text": "git merge --abort"},
+          {"id": "b", "text": "gh pr close --abort"},
+          {"id": "c", "text": "git push --force"},
+          {"id": "d", "text": "git reset --hard HEAD~1"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Tapgyr 5-de git merge --abort merge prosesini ýatyrýar we faýllary merge başlamazdan öňki ýagdaýa getirýär. Bu tapgyrda konflikty elde çözmek, soň faýly staging edip commit etmek hem görkezilýär.",
+        "section": "github",
+        "lesson_slug": "tapgyr-5-konflikt",
+        "difficulty": "hard"
+      },
+      {
+        "id": "github-45",
+        "text": "Private feature branch-daky soňky commit habaryny täze commit döretmezden täzeden ýazmak üçin tapgyrda haýsy buýruk görkezildi?",
+        "options": [
+          {"id": "a", "text": "git commit --amend"},
+          {"id": "b", "text": "gh pr review --edit"},
+          {"id": "c", "text": "git revert --message"},
+          {"id": "d", "text": "git push --force"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Tapgyr 6-da git commit --amend soňky commit-iň mazmunyny ýa-da habaryny täzeden ýazýar. Taryh täzeden ýazylýandygy üçin görkezme diňe özüňiziň şahada edilmeli.",
+        "section": "github",
+        "lesson_slug": "tapgyr-6-taryhy-tazelemek",
+        "difficulty": "hard"
+      },
+      {
+        "id": "github-46",
+        "text": "Topar bilen ylalaşmazdan paýlaşylan branch-i täzeden ýazmak näme üçin erbet tejribe, tapgyrda haýsy aýratyn seresaplyk hem görkezildi?",
+        "options": [
+          {"id": "a", "text": "Beýlekileriň taryhyna täsir edip biler; force push gerek bolsa, diňe öz branch-iňizde --force-with-lease ulanyň"},
+          {"id": "b", "text": "GitHub branch-leri rebase goldamaýar, şonuň üçin gh repo delete etmeli"},
+          {"id": "c", "text": "Commit SHA üýtgemeýär, şonuň üçin hiç hili howp ýok"},
+          {"id": "d", "text": "Pull request awtomatik ýapylýar, şonuň üçin git reset ulanyň"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Rebase commit SHA-laryny üýtgedýär we paýlaşylan taryha päsgel berip biler. Tapgyr 6 diňe öz feature branch-inde force-with-lease ulanmagy görkezýär.",
+        "section": "github",
+        "lesson_slug": "tapgyr-6-taryhy-tazelemek",
+        "difficulty": "hard"
+      },
+      {
+        "id": "github-47",
+        "text": "Uzakdaky taslamadaky belli bir commit-iň ters üýtgeşmelerini taryhy güýç bilen üýtgetmän goşmak üçin sapakda haýsy usul maslahat berilýär?",
+        "options": [
+          {"id": "a", "text": "git revert [sha] — ters üýtgeşmeleri täze undo commit hökmünde ýazýar"},
+          {"id": "b", "text": "git reset --hard [sha] — täze ters commit döredýär"},
+          {"id": "c", "text": "git stash drop — commit-i GitHub-dan aýyrýar"},
+          {"id": "d", "text": "gh pr close [sha]"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Tapgyr 7 revert-i täze howpsuz yzyna-gaýtaryş commit-i hökmünde görkezýär; reset bolsa branch salgylanmasyny we faýllary üýtgedip biler.",
+        "section": "github",
+        "lesson_slug": "tapgyr-7-yzyna-gaytarmak",
+        "difficulty": "hard"
+      },
+      {
+        "id": "github-48",
+        "text": "Ýerli HEAD-iň öňki ýagdaýlaryny görüp, ýitirilen commit-i tapmak üçin haýsy buýruk ulanylýar?",
+        "options": [
+          {"id": "a", "text": "git reflog"},
+          {"id": "b", "text": "gh pr checks"},
+          {"id": "c", "text": "git remote -v"},
+          {"id": "d", "text": "git stash list"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Tapgyr 7 reflog-y HEAD we şahalaryň öňki ýerli ýagdaýlaryny gözden geçirip, commit-leri ýatlamak üçin görkezýär.",
+        "section": "github",
+        "lesson_slug": "tapgyr-7-yzyna-gaytarmak",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-49",
+        "text": "GitHub-da bir wersiýa üçin annotated tag we release döredip, ZIP artifact goşmak üçin haýsy tapgyr iş akymy laýyk?",
+        "options": [
+          {"id": "a", "text": "git tag -a → git push --tags → git archive → gh release create --generate-notes"},
+          {"id": "b", "text": "gh issue create → git fetch → git stash drop"},
+          {"id": "c", "text": "git init → gh pr review → git reset --hard"},
+          {"id": "d", "text": "git branch → git status → gh auth logout"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Tapgyr 8 wersiýa tag goýmagy, tag-lary GitHub-a push etmegi, ZIP arhiw döretmegi we gh release create bilen release-a artifact hem-de generated notes goşmagy görkezýär.",
+        "section": "github",
+        "lesson_slug": "tapgyr-8-tags-releases",
+        "difficulty": "hard"
+      },
+      {
+        "id": "github-50",
+        "text": "Django testlerini we Ruff barlagyny her üýtgeşmede awtomatik işletmek üçin tapgyrda haýsy GitHub aýratynlygy ulanylýar?",
+        "options": [
+          {"id": "a", "text": "GitHub Actions CI workflow"},
+          {"id": "b", "text": "GitHub Pages"},
+          {"id": "c", "text": "Git stash"},
+          {"id": "d", "text": "Git submodule"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Tapgyr 9 GitHub Actions CI workflow-da Django testleri, Ruff, Python matrix we pip cache sazlamagy görkezýär.",
+        "section": "github",
+        "lesson_slug": "tapgyr-9-automation",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-51",
+        "text": "GitHub repo-nyň esasy branch-inde Branch protection/ruleset bilen Projects we Discussions gurmak haýsy hyzmatdaşlyk tapgyrynyň mazmuny?",
+        "options": [
+          {"id": "a", "text": "Tapgyr 10 — Collaboration"},
+          {"id": "b", "text": "Tapgyr 8 — Tags and releases"},
+          {"id": "c", "text": "Tapgyr 12 — GitHub Pages"},
+          {"id": "d", "text": "Tapgyr 1 — Local repository basics"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Tapgyr 10 branch protection/ruleset, GitHub Projects, Discussions, fork/clone, submodule we worktree arkaly hyzmatdaşlygy görkezýär.",
+        "section": "github",
+        "lesson_slug": "tapgyr-10-bilelikde-islemek",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-52",
+        "text": "gh co ýazanda pull request checkout buýrugyny işletmek üçin gysga lakam döredýän buýruk haýsy?",
+        "options": [
+          {"id": "a", "text": "gh alias set co 'pr checkout'"},
+          {"id": "b", "text": "git config --global co 'pr checkout'"},
+          {"id": "c", "text": "gh repo create co"},
+          {"id": "d", "text": "gh pr review co"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Tapgyr 11-de gh alias set co 'pr checkout' gh CLI üçin co lakamyny döredýär.",
+        "section": "github",
+        "lesson_slug": "tapgyr-11-advanced",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-53",
+        "text": "GitHub REST API-den repository default_branch meýdanyny jq arkaly çykarmak üçin haýsy buýruk görkezildi?",
+        "options": [
+          {"id": "a", "text": "gh api repos/USER/django-study-tracker-demo --jq '.default_branch'"},
+          {"id": "b", "text": "git show repos/USER --default_branch"},
+          {"id": "c", "text": "gh pr checks --jq '.default_branch'"},
+          {"id": "d", "text": "git config --global default_branch"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Tapgyr 11-de gh api GitHub REST API endpoint-inden JSON alýar, --jq bolsa default_branch meýdanyny saýlaýar.",
+        "section": "github",
+        "lesson_slug": "tapgyr-11-advanced",
+        "difficulty": "hard"
+      },
+      {
+        "id": "github-54",
+        "text": "Repository taryhyndan commit, tag, awtor we sene maglumatlaryny docs/timeline.json-a çykarmak üçin haýsy taslama skripti ulanylýar?",
+        "options": [
+          {"id": "a", "text": "py scripts/export_timeline.py"},
+          {"id": "b", "text": "gh pages export --timeline"},
+          {"id": "c", "text": "git archive --format=json"},
+          {"id": "d", "text": "py manage.py export_pages"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Tapgyr 12-de scripts/export_timeline.py repository taryhyny, tag-lary we commit maglumatlaryny docs/timeline.json-a eksport edýär.",
+        "section": "github",
+        "lesson_slug": "tapgyr-12-github-pages",
+        "difficulty": "medium"
+      },
+      {
+        "id": "github-55",
+        "text": "GitHub Pages-i main şahasynyň /docs papkasyndan çap etmek üçin tapgyrda haýsy çemeleşme görkezildi?",
+        "options": [
+          {"id": "a", "text": "GitHub Pages API sazlamasyny main branch we /docs path bilen döretmek"},
+          {"id": "b", "text": "git push --force-with-lease bilen ähli taryhy pozmak"},
+          {"id": "c", "text": "gh issue create --pages"},
+          {"id": "d", "text": "git init docs"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Tapgyr 12 gh api .../pages POST haýyşynda source branch main we path /docs görkezýär.",
+        "section": "github",
+        "lesson_slug": "tapgyr-12-github-pages",
+        "difficulty": "hard"
+      },
+      {
+        "id": "github-56",
+        "text": "Reset skriptiniň ýerine ýetirjek işlerini hakyky öçürme etmezden görmek üçin haýsy warianty ulanmaly?",
+        "options": [
+          {"id": "a", "text": "bash scripts/reset_demo.sh --dry-run"},
+          {"id": "b", "text": "gh repo delete django-study-tracker-demo"},
+          {"id": "c", "text": "git reset --hard --delete"},
+          {"id": "d", "text": "pwsh scripts/reset_demo.ps1 --force"}
+        ],
+        "correct_answer": "a",
+        "explanation": "Tapgyr 13 Linux/Git Bash skriptinde --dry-run bilen diňe meýilleşdirilen hereketleri görkezýär. Hakyky repo pozmak ýerine ýetirilmeýär.",
+        "section": "github",
+        "lesson_slug": "tapgyr-13-reset-script",
+        "difficulty": "medium"
+      }
+    ]
+  }
+}

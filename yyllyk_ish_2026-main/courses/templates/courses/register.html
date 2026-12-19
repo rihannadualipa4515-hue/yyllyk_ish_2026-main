@@ -1,0 +1,23 @@
+{% extends "courses/base.html" %}
+
+{% block title %}Hasap döretmek — Ädimme-ädim okuw{% endblock %}
+{% block content %}
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{% url 'courses:index' %}">Ädimme-ädim okuw</a>
+    {% include "courses/account_nav.html" %}
+  </div>
+</header>
+<main class="form-page">
+  <section class="form-card">
+    <p class="eyebrow">Öz okuw netijeleriňizi saklaň</p>
+    <h1>Hasap döretmek</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="button button-primary" type="submit">Hasap döretmek</button>
+    </form>
+    <p>Hasabyňyz barmy? <a href="{% url 'courses:login' %}">Hasaba giriň</a>.</p>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "courses/base.html" %}
+
+{% block title %}My Results — Ädimme-ädim okuw{% endblock %}
+{% block content %}
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{% url 'courses:index' %}">Ädimme-ädim okuw</a>
+    {% include "courses/account_nav.html" %}
+  </div>
+</header>
+<main class="results-page">
+  <p class="eyebrow">Şahsy okuw hasabaty</p>
+  <h1>My Results</h1>
+  <p class="results-intro">Git we GitHub testleriniň iň soňky synagy, ortaça baly we öňki synaglaryň taryhy.</p>
+
+  <section class="summary-grid" aria-label="Iň soňky netijeler">
+    {% for section, summary in summaries.items %}
+    <article class="summary-card">
+      <p class="eyebrow">{{ summary.title }}</p>
+      {% if summary.latest %}
+      <strong class="summary-score">{{ summary.latest.score }}%</strong>
+      <p>{% if summary.latest.passed %}Üstünlikli geçdi{% else %}Geçmedi{% endif %} · {{ summary.latest.correct_count }}/{{ summary.latest.total_questions }} dogry</p>
+      <p class="muted">Synag sany: {{ summary.attempt_count }}</p>
+      <a href="{% url 'courses:quiz-review' summary.latest.id %}">Iň soňky netijäni görmek →</a>
+      {% else %}
+      <p>Entek synag tabşyrylmady.</p>
+      <a href="{% url 'courses:quiz' section %}">Testi açmak →</a>
+      {% endif %}
+      <p class="average-score">Ortaça: {% if summary.average is not None %}{{ summary.average|floatformat:1 }}%{% else %}—{% endif %}</p>
+    </article>
+    {% endfor %}
+  </section>
+
+  <section class="results-chart">
+    <h2>Synag netijeleriniň grafigi</h2>
+    {% if attempts %}
+    <div class="chart-bars" role="img" aria-label="Synag netijeleri göterim boýunça">
+      {% for attempt in attempts %}
+      <div class="chart-row">
+        <span>{{ attempt.get_section_display }} · {{ attempt.completed_at|date:"Y-m-d" }}</span>
+        <div class="chart-track"><div class="chart-bar{% if not attempt.passed %} is-failed{% endif %}" style="width: {{ attempt.score }}%"></div></div>
+        <strong>{{ attempt.score }}%</strong>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p>Grafik görkezmek üçin ilki test tabşyryň.</p>
+    {% endif %}
+  </section>
+
+  <section class="attempt-history">
+    <h2>Öňki synaglar</h2>
+    {% if attempts %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Test</th><th>Görnüşi</th><th>Bal</th><th>Dogry</th><th>Nädogry</th><th>Sorag</th><th>Sene</th><th>Netije</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for attempt in attempts %}
+          <tr>
+            <td>{% if attempt.section == "git" %}Test Your Git Knowledge{% else %}Test Your GitHub Knowledge{% endif %}</td>
+            <td>{{ attempt.get_section_display }}</td>
+            <td>{{ attempt.score }}%</td>
+            <td>{{ attempt.correct_count }}</td>
+            <td>{{ attempt.incorrect_count }}</td>
+            <td>{{ attempt.total_questions }}</td>
+            <td>{{ attempt.completed_at|date:"Y-m-d H:i" }}</td>
+            <td>{% if attempt.passed %}Geçdi{% else %}Geçmedi{% endif %}</td>
+            <td><a href="{% url 'courses:quiz-review' attempt.id %}">Jogaplary görmek</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p>Synaglaryň taryhy häzirlikçe boş.</p>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}
