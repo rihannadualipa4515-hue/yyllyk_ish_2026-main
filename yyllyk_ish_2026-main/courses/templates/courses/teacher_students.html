@@ -1,0 +1,46 @@
+{% extends "courses/teacher_base.html" %}
+
+{% block title %}Talyplaryň netijeleri — Mugallym paneli{% endblock %}
+{% block teacher_content %}
+<p class="eyebrow">Talyplaryň umumy syny</p>
+<h1>Talyplaryň netijeleri</h1>
+<p class="teacher-intro">Talyplary gözläň we Git bilen GitHub synaglarynyň ähli taryhyny görüň.</p>
+{% include "courses/_teacher_filters.html" %}
+<section class="teacher-panel">
+  <div class="teacher-section-heading">
+    <h2>Testi tamamlan talyplar</h2>
+    <span>{{ page_obj.paginator.count }} talyp</span>
+  </div>
+  <div class="table-wrap">
+    <table class="teacher-table">
+      <thead>
+        <tr>
+          <th>Talyp</th>
+          <th>Ulanyjy adı</th>
+          <th>Synaglar</th>
+          <th>Ortaça bal</th>
+          <th>Iň ýokary bal</th>
+          <th>Soňky synag</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for student in page_obj %}
+        <tr>
+          <td>{% if student.user__first_name or student.user__last_name %}{{ student.user__first_name }} {{ student.user__last_name }}{% else %}{{ student.user__username }}{% endif %}</td>
+          <td>{{ student.user__username }}</td>
+          <td>{{ student.attempt_count }}</td>
+          <td>{{ student.average_score|floatformat:1 }}%</td>
+          <td>{{ student.highest_score }}%</td>
+          <td>{{ student.latest_attempt|date:"Y-m-d H:i" }}</td>
+          <td><a href="{% url 'courses:teacher-student-detail' student.user_id %}">Netije taryhy →</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7">Gabat gelýän tamamlanan testli talyp ýok.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "courses/_teacher_pagination.html" %}
+</section>
+{% endblock %}

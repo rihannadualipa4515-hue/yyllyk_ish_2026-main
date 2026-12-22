@@ -1,6 +1,6 @@
 {% extends "courses/base.html" %}
 
-{% block title %}My Results — Ädimme-ädim okuw{% endblock %}
+{% block title %}Netijelerim — Ädimme-ädim okuw{% endblock %}
 {% block content %}
 <header class="site-header">
   <div class="header-inner">
@@ -10,8 +10,8 @@
 </header>
 <main class="results-page">
   <p class="eyebrow">Şahsy okuw hasabaty</p>
-  <h1>My Results</h1>
-  <p class="results-intro">Git we GitHub testleriniň iň soňky synagy, ortaça baly we öňki synaglaryň taryhy.</p>
+  <h1>Netijelerim</h1>
+  <p class="results-intro">Git, GitHub we Docker testleriniň iň soňky synagy, ortaça baly we öňki synaglaryň taryhy.</p>
 
   <section class="summary-grid" aria-label="Iň soňky netijeler">
     {% for section, summary in summaries.items %}
@@ -59,7 +59,7 @@
         <tbody>
           {% for attempt in attempts %}
           <tr>
-            <td>{% if attempt.section == "git" %}Test Your Git Knowledge{% else %}Test Your GitHub Knowledge{% endif %}</td>
+            <td>{{ attempt.section|capfirst }} bilimlerini barlamak</td>
             <td>{{ attempt.get_section_display }}</td>
             <td>{{ attempt.score }}%</td>
             <td>{{ attempt.correct_count }}</td>

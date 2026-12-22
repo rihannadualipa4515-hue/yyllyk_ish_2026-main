@@ -5,7 +5,7 @@ from json import JSONDecodeError
 from django.conf import settings
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.db import transaction
 from django.db.models import Avg
 from django.http import Http404, JsonResponse
@@ -14,7 +14,25 @@ from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
 from .data import get_course, get_courses, get_lesson_course, get_lesson_index, get_quiz
-from .models import QuizAttempt
+from .models import QuizAttempt, QuizRetakePermission
+
+
+class TurkmenUserCreationForm(UserCreationForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["username"].label = "Ulanyjy adı"
+        self.fields["password1"].label = "Parol"
+        self.fields["password2"].label = "Paroly gaýtalaň"
+        self.fields["username"].help_text = ""
+        self.fields["password1"].help_text = ""
+        self.fields["password2"].help_text = ""
+
+
+class TurkmenAuthenticationForm(AuthenticationForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["username"].label = "Ulanyjy adı"
+        self.fields["password"].label = "Parol"
 
 
 def index(request):
@@ -71,7 +89,7 @@ def health(request):
 def register(request):
     if request.user.is_authenticated:
         return redirect("courses:index")
-    form = UserCreationForm(
+    form = TurkmenUserCreationForm(
         request.POST if request.method == "POST" else None
     )
     if request.method == "POST" and form.is_valid():
@@ -159,6 +177,16 @@ def quiz_info(request, section):
     if quiz is None:
         raise Http404("Test tapylmady")
     count = len(quiz["questions"])
+    completed_attempt_exists = QuizAttempt.objects.filter(
+        user=request.user,
+        section=section,
+        completed_at__isnull=False,
+    ).exists()
+    retake_permission = QuizRetakePermission.objects.filter(
+        user=request.user,
+        section=section,
+        allowed=True,
+    ).exists()
     return JsonResponse(
         {
             "section": section,
@@ -166,6 +194,8 @@ def quiz_info(request, section):
             "question_count": count,
             "duration_seconds": count * settings.QUIZ_SECONDS_PER_QUESTION,
             "passing_score": settings.QUIZ_PASSING_SCORE,
+            "can_start": not completed_attempt_exists or retake_permission,
+            "retake_allowed": retake_permission,
         }
     )
 
@@ -184,6 +214,27 @@ def start_quiz(request, section):
         return JsonResponse({"error": "Test bölümi görkezilmedi."}, status=400)
     if payload.get("section") != section:
         return JsonResponse({"error": "Test bölümi gabat gelenok."}, status=400)
+
+    with transaction.atomic():
+        permission = QuizRetakePermission.objects.select_for_update().filter(
+            user=request.user,
+            section=section,
+        ).first()
+        completed_attempt_exists = QuizAttempt.objects.filter(
+            user=request.user,
+            section=section,
+            completed_at__isnull=False,
+        ).exists()
+        if completed_attempt_exists and not (permission and permission.allowed):
+            return JsonResponse(
+                {"error": "Bu test eýýäm tabşyryldy. Täzeden tabşyrmak üçin administrator rugsat bermeli."},
+                status=403,
+            )
+        if permission and permission.allowed:
+            permission.allowed = False
+            permission.granted_by = None
+            permission.granted_at = None
+            permission.save(update_fields=["allowed", "granted_by", "granted_at"])
 
     questions = []
     for question in quiz["questions"]:
@@ -317,7 +368,7 @@ def my_results(request):
         completed_at__isnull=False,
     )
     section_summaries = {}
-    for section in ("git", "github"):
+    for section in ("git", "github", "docker"):
         section_attempts = attempts.filter(section=section)
         section_summaries[section] = {
             "latest": section_attempts.first(),

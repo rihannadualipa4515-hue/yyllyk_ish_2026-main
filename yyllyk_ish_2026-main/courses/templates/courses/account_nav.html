@@ -1,6 +1,7 @@
 <nav class="account-menu" aria-label="Hasap menýusy">
   {% if user.is_authenticated %}
-  <a href="{% url 'courses:results' %}">My Results</a>
+  {% if is_teacher %}<a href="{% url 'courses:teacher-dashboard' %}">Mugallym paneli</a>{% endif %}
+  <a href="{% url 'courses:results' %}">Netijelerim</a>
   <span>{{ user.username }}</span>
   <form method="post" action="{% url 'courses:logout' %}">
     {% csrf_token %}

@@ -37,9 +37,9 @@
         {% if question.selected_answer == question.correct_answer %}
         <p class="answer-feedback is-correct">Jogabyňyz dogry!</p>
         {% elif question.selected_answer %}
-        <p class="answer-feedback is-wrong">Your answer is incorrect. The correct answer is: {% for option in question.options %}{% if option.id == question.correct_answer %}{{ option.text }}{% endif %}{% endfor %}</p>
+        <p class="answer-feedback is-wrong">Jogabyňyz nädogry. Dogry jogap: {% for option in question.options %}{% if option.id == question.correct_answer %}{{ option.text }}{% endif %}{% endfor %}</p>
         {% else %}
-        <p class="answer-feedback is-wrong">Soraga jogap berilmedi. The correct answer is: {% for option in question.options %}{% if option.id == question.correct_answer %}{{ option.text }}{% endif %}{% endfor %}</p>
+        <p class="answer-feedback is-wrong">Soraga jogap berilmedi. Dogry jogap: {% for option in question.options %}{% if option.id == question.correct_answer %}{{ option.text }}{% endif %}{% endfor %}</p>
         {% endif %}
         <p>{{ question.explanation }}</p>
         <a href="{% url 'courses:lesson' question.lesson_course question.lesson_index %}">Sapagy gaýtadan gözden geçirmek →</a>

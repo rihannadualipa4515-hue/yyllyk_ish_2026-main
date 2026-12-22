@@ -1,0 +1,64 @@
+{% extends "courses/teacher_base.html" %}
+
+{% block title %}Talyplaryň test netijleri — Mugallym paneli{% endblock %}
+{% block teacher_content %}
+<p class="eyebrow">Synag netijeleri</p>
+<h1>Talyplaryň test netijleri</h1>
+<p class="teacher-intro">Täze tamamlanan testleriň netijeleri. Jogaplary görmek üçin satyr boýunça saýlaň.</p>
+{% include "courses/_teacher_filters.html" %}
+<section class="teacher-panel teacher-comparison">
+  <h2>Talyplaryň test ballaryny deňeşdirme</h2>
+  {% for student in student_comparison %}
+  <div class="teacher-bar-row">
+    <a href="{% url 'courses:teacher-student-detail' student.user_id %}">{{ student.name }} <small>@{{ student.username }}</small></a>
+    <div class="teacher-bar-track"><div class="teacher-bar" style="width: {{ student.score }}%"></div></div>
+    <strong>{{ student.score|floatformat:1 }}%</strong>
+  </div>
+  {% empty %}<p class="teacher-empty">Täze tamamlanan test netijesi ýok.</p>{% endfor %}
+</section>
+<section class="teacher-panel">
+  <div class="teacher-section-heading">
+    <h2>Netijeler</h2>
+    <span>{{ page_obj.paginator.count }} synag</span>
+  </div>
+  <div class="table-wrap">
+    <table class="teacher-table">
+      <thead>
+        <tr>
+          <th><a href="{{ sort_links.student }}">Talyp ↕</a></th>
+          <th>Ulanyjy adı</th>
+          <th>Test</th>
+          <th><a href="{{ sort_links.date }}">Tamamlanan wagty ↕</a></th>
+          <th>Soraglar</th>
+          <th>Dogry</th>
+          <th>Nädogry</th>
+          <th>Jogap berilmedi</th>
+          <th><a href="{{ sort_links.score }}">Bal ↕</a></th>
+          <th>Baha</th>
+          <th>Ýagdaý</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for attempt in page_obj %}
+        <tr>
+          <td><a href="{% url 'courses:teacher-attempt-detail' attempt.id %}">{% if attempt.user.get_full_name %}{{ attempt.user.get_full_name }}{% else %}{{ attempt.user.username }}{% endif %}</a></td>
+          <td>{{ attempt.user.username }}</td>
+          <td>{{ attempt.get_section_display }}</td>
+          <td>{{ attempt.completed_at|date:"Y-m-d H:i" }}</td>
+          <td>{{ attempt.total_questions }}</td>
+          <td>{{ attempt.correct_count }}</td>
+          <td>{{ attempt.incorrect_count }}</td>
+          <td>{{ attempt.unanswered_count }}</td>
+          <td>{{ attempt.score }}%</td>
+          <td>{{ attempt.grade }}</td>
+          <td><span class="teacher-status{% if not attempt.passed %} is-failed{% endif %}">{% if attempt.passed %}Geçdi{% else %}Geçmedi{% endif %}</span></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="11">Süzgüjler bilen gabat gelýän netije ýok.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "courses/_teacher_pagination.html" %}
+</section>
+{% endblock %}

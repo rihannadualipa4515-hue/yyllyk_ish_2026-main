@@ -1,0 +1,11 @@
+{% if page_obj.has_other_pages %}
+<nav class="teacher-pagination" aria-label="Netije sahypalary">
+  {% if page_obj.has_previous %}
+  <a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">← Öňki</a>
+  {% endif %}
+  <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }} sahypa</span>
+  {% if page_obj.has_next %}
+  <a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Indiki →</a>
+  {% endif %}
+</nav>
+{% endif %}

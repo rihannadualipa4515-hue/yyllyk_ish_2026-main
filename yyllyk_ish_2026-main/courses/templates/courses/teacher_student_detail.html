@@ -1,0 +1,65 @@
+{% extends "courses/teacher_base.html" %}
+
+{% block title %}Talyp netijesi — {{ student.username }}{% endblock %}
+{% block teacher_content %}
+<p class="eyebrow">Talyp netijesi</p>
+<h1>{% if student.get_full_name %}{{ student.get_full_name }}{% else %}{{ student.username }}{% endif %}</h1>
+<p class="teacher-intro">@{{ student.username }}</p>
+
+<section class="teacher-stats teacher-stats-compact">
+  <article class="teacher-stat"><span>Ähli test synaglary</span><strong>{{ stats.total }}</strong></article>
+  <article class="teacher-stat"><span>Umumy ortaça</span><strong>{% if stats.average is not None %}{{ stats.average|floatformat:1 }}%{% else %}—{% endif %}</strong></article>
+  <article class="teacher-stat"><span>Iň ýokary bal</span><strong>{% if stats.highest is not None %}{{ stats.highest }}%{% else %}—{% endif %}</strong></article>
+  <article class="teacher-stat"><span>Iň pes bal</span><strong>{% if stats.lowest is not None %}{{ stats.lowest }}%{% else %}—{% endif %}</strong></article>
+  <article class="teacher-stat"><span>Geçen synaglar</span><strong>{{ stats.passed }}</strong></article>
+  <article class="teacher-stat"><span>Geçmedik synaglar</span><strong>{{ stats.failed }}</strong></article>
+</section>
+
+<section class="summary-grid teacher-student-summaries">
+  {% for section, summary in section_summaries.items %}
+  <article class="summary-card">
+    <p class="eyebrow">{{ summary.label }} testi</p>
+    <strong class="summary-score">{% if summary.latest %}{{ summary.latest.score }}%{% else %}—{% endif %}</strong>
+    <p>Synag: {{ summary.count }} · Ortaça: {% if summary.average is not None %}{{ summary.average|floatformat:1 }}%{% else %}—{% endif %}</p>
+    {% if summary.latest %}
+    <a href="{% url 'courses:teacher-attempt-detail' summary.latest.id %}">Soňky synagy görmek →</a>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+
+<section class="teacher-panel">
+  <h2>Bal taryhy</h2>
+  {% for attempt in history %}
+  <div class="teacher-bar-row">
+    <span>{{ attempt.get_section_display }} · {{ attempt.completed_at|date:"Y-m-d H:i" }}</span>
+    <div class="teacher-bar-track"><div class="teacher-bar{% if not attempt.passed %} teacher-bar-low{% endif %}" style="width: {{ attempt.score }}%"></div></div>
+    <a href="{% url 'courses:teacher-attempt-detail' attempt.id %}">{{ attempt.score }}%</a>
+  </div>
+  {% empty %}<p class="teacher-empty">Bu talypa degişli tamamlanan test ýok.</p>{% endfor %}
+</section>
+
+<section class="teacher-panel">
+  <h2>Ähli test synaglary</h2>
+  <div class="table-wrap">
+    <table class="teacher-table">
+      <thead><tr><th>Test</th><th>Tamamlanan wagty</th><th>Bal</th><th>Dogry</th><th>Nädogry</th><th>Jogapsyz</th><th>Baha</th><th>Ýagdaý</th><th></th></tr></thead>
+      <tbody>
+        {% for attempt in attempts %}
+        <tr>
+          <td>{{ attempt.get_section_display }}</td>
+          <td>{{ attempt.completed_at|date:"Y-m-d H:i" }}</td>
+          <td>{{ attempt.score }}%</td>
+          <td>{{ attempt.correct_count }}</td>
+          <td>{{ attempt.incorrect_count }}</td>
+          <td>{{ attempt.unanswered_count }}</td>
+          <td>{{ attempt.grade }}</td>
+          <td>{% if attempt.passed %}Geçdi{% else %}Geçmedi{% endif %}</td>
+          <td><a href="{% url 'courses:teacher-attempt-detail' attempt.id %}">Jogaplary görmek →</a></td>
+        </tr>
+        {% empty %}<tr><td colspan="9">Tamamlanan synag ýok.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

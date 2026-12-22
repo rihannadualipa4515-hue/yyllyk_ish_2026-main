@@ -1,0 +1,86 @@
+{% extends "courses/teacher_base.html" %}
+
+{% block title %}{% if report_title %}{{ report_title }}{% else %}Mugallym paneli{% endif %} — Ädimme-ädim okuw{% endblock %}
+{% block teacher_content %}
+<p class="eyebrow">Okuw netijeleri</p>
+<h1>{% if report_title %}{{ report_title }}{% else %}Talyplaryň test netijleri{% endif %}</h1>
+<p class="teacher-intro">Talyplaryň tamamlan test ballary we netijeleri diagramma görnüşinde.</p>
+
+{% include "courses/_teacher_filters.html" %}
+
+<section class="teacher-stats" aria-label="Umumy statistika">
+  <article class="teacher-stat"><span>Hasaba girilen talyplar</span><strong>{{ stats.student_count }}</strong></article>
+  <article class="teacher-stat"><span>Testi tamamlan talyplar</span><strong>{{ stats.students_with_quiz }}</strong></article>
+  <article class="teacher-stat"><span>Tamamlanan Git testleri</span><strong>{{ stats.git_attempts }}</strong></article>
+  <article class="teacher-stat"><span>Tamamlanan GitHub testleri</span><strong>{{ stats.github_attempts }}</strong></article>
+  <article class="teacher-stat"><span>Tamamlanan Docker testleri</span><strong>{{ stats.docker_attempts }}</strong></article>
+  <article class="teacher-stat"><span>Ortaça bal</span><strong>{% if stats.average_score is not None %}{{ stats.average_score|floatformat:1 }}%{% else %}—{% endif %}</strong></article>
+  <article class="teacher-stat"><span>Iň ýokary bal</span><strong>{% if stats.highest_score is not None %}{{ stats.highest_score }}%{% else %}—{% endif %}</strong></article>
+  <article class="teacher-stat"><span>Iň pes bal</span><strong>{% if stats.lowest_score is not None %}{{ stats.lowest_score }}%{% else %}—{% endif %}</strong></article>
+  <article class="teacher-stat"><span>Üstünlikli talyplar</span><strong>{{ stats.passed_students }}</strong></article>
+  <article class="teacher-stat"><span>Üstünliksiz synag berýänler</span><strong>{{ stats.failed_students }}</strong></article>
+</section>
+
+<section class="teacher-chart-grid">
+  <article class="teacher-panel">
+    <h2>Git, GitHub we Docker ortaça ballary</h2>
+    {% for item in section_averages %}
+    <div class="teacher-bar-row">
+      <span>{{ item.label }}</span>
+      {% if item.score is not None %}
+      <div class="teacher-bar-track"><div class="teacher-bar" style="width: {{ item.score }}%"></div></div>
+      <strong>{{ item.score|floatformat:1 }}%</strong>
+      {% else %}<p class="teacher-empty">Netije ýok</p>{% endif %}
+    </div>
+    {% endfor %}
+  </article>
+  <article class="teacher-panel">
+    <h2>Ballaryň paýlanyşy</h2>
+    {% for item in score_distribution %}
+    <div class="teacher-bar-row">
+      <span>{{ item.label }}</span>
+      <div class="teacher-bar-track"><div class="teacher-bar teacher-bar-{{ item.color }}" style="width: {{ item.percent }}%"></div></div>
+      <strong>{{ item.count }}</strong>
+    </div>
+    {% endfor %}
+  </article>
+</section>
+
+<section class="teacher-chart-grid">
+  <article class="teacher-panel">
+    <h2>Iň ýokary ballar</h2>
+    {% for attempt in highest_attempts %}
+    <div class="teacher-ranking-row">
+      <a href="{% url 'courses:teacher-attempt-detail' attempt.id %}">
+        {% if attempt.user.get_full_name %}{{ attempt.user.get_full_name }}{% else %}{{ attempt.user.username }}{% endif %}
+        <small>{{ attempt.get_section_display }} · {{ attempt.completed_at|date:"Y-m-d" }}</small>
+      </a>
+      <strong>{{ attempt.score }}%</strong>
+    </div>
+    {% empty %}<p class="teacher-empty">Süzgüjler üçin tamamlanan test ýok.</p>{% endfor %}
+  </article>
+  <article class="teacher-panel">
+    <h2>Iň pes ballar</h2>
+    {% for attempt in lowest_attempts %}
+    <div class="teacher-ranking-row">
+      <a href="{% url 'courses:teacher-attempt-detail' attempt.id %}">
+        {% if attempt.user.get_full_name %}{{ attempt.user.get_full_name }}{% else %}{{ attempt.user.username }}{% endif %}
+        <small>{{ attempt.get_section_display }} · {{ attempt.completed_at|date:"Y-m-d" }}</small>
+      </a>
+      <strong>{{ attempt.score }}%</strong>
+    </div>
+    {% empty %}<p class="teacher-empty">Süzgüjler üçin tamamlanan test ýok.</p>{% endfor %}
+  </article>
+</section>
+
+<section class="teacher-panel teacher-comparison">
+  <h2>Talyplaryň ortaça test ballary</h2>
+  {% for student in student_comparison %}
+  <div class="teacher-bar-row">
+    <a href="{% url 'courses:teacher-student-detail' student.user_id %}">{{ student.name }} <small>@{{ student.username }}</small></a>
+    <div class="teacher-bar-track"><div class="teacher-bar" style="width: {{ student.score }}%"></div></div>
+    <strong>{{ student.score|floatformat:1 }}%</strong>
+  </div>
+  {% empty %}<p class="teacher-empty">Süzgüjler üçin talyp netijesi ýok.</p>{% endfor %}
+</section>
+{% endblock %}

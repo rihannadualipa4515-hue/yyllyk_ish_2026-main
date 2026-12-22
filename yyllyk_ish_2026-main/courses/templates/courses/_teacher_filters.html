@@ -1,0 +1,48 @@
+<form class="teacher-filters" method="get" action="{{ request.path }}">
+  <label>
+    Talyp ady ýa-da ulanyjy adı
+    <input type="search" name="q" value="{{ filters.q }}" placeholder="Talyplary gözle">
+  </label>
+  {% if fixed_section %}
+  <input type="hidden" name="section" value="{{ fixed_section }}">
+  <label>Test görnüşi <input value="{{ fixed_section|capfirst }}" readonly></label>
+  {% else %}
+  <label>
+    Test görnüşi
+    <select name="section">
+      <option value="">Ähli testler</option>
+      <option value="git"{% if filters.section == "git" %} selected{% endif %}>Git</option>
+      <option value="github"{% if filters.section == "github" %} selected{% endif %}>GitHub</option>
+      <option value="docker"{% if filters.section == "docker" %} selected{% endif %}>Docker</option>
+    </select>
+  </label>
+  {% endif %}
+  <label>
+    Ýagdaý
+    <select name="status">
+      <option value="">Ähli netijeler</option>
+      <option value="passed"{% if filters.status == "passed" %} selected{% endif %}>Geçdi</option>
+      <option value="failed"{% if filters.status == "failed" %} selected{% endif %}>Geçmedi</option>
+    </select>
+  </label>
+  <label>Iň pes bal <input type="number" name="min_score" min="0" max="100" step="0.01" value="{{ filters.min_score }}"></label>
+  <label>Iň ýokary bal <input type="number" name="max_score" min="0" max="100" step="0.01" value="{{ filters.max_score }}"></label>
+  <label>Başlangyç sene <input type="date" name="start_date" value="{{ filters.start_date }}"></label>
+  <label>Ahyrky sene <input type="date" name="end_date" value="{{ filters.end_date }}"></label>
+  <label>
+    Tertiplemek
+    <select name="sort">
+      <option value="date_desc"{% if filters.sort == "date_desc" %} selected{% endif %}>Iň täze</option>
+      <option value="date_asc"{% if filters.sort == "date_asc" %} selected{% endif %}>Iň köne</option>
+      <option value="student_asc"{% if filters.sort == "student_asc" %} selected{% endif %}>Talyp A–Z</option>
+      <option value="student_desc"{% if filters.sort == "student_desc" %} selected{% endif %}>Talyp Z–A</option>
+      <option value="score_desc"{% if filters.sort == "score_desc" %} selected{% endif %}>Iň ýokary bal</option>
+      <option value="score_asc"{% if filters.sort == "score_asc" %} selected{% endif %}>Iň pes bal</option>
+    </select>
+  </label>
+  <div class="filter-actions">
+    <button class="button button-primary" type="submit">Süzgüçleri ulanmak</button>
+    <a class="button button-outline" href="{{ request.path }}">Süzgüçleri arassalamak</a>
+  </div>
+</form>
+{% for error in filter_errors %}<p class="teacher-filter-error" role="alert">{{ error }}</p>{% endfor %}

@@ -1,0 +1,29 @@
+{% extends "courses/base.html" %}
+{% load static %}
+
+{% block title %}Mugallym paneli — Ädimme-ädim okuw{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'courses/teacher.css' %}?v=2">{% endblock %}
+{% block content %}
+<header class="site-header teacher-site-header">
+  <div class="header-inner">
+    <a class="brand" href="{% url 'courses:index' %}">Ädimme-ädim okuw</a>
+    {% include "courses/account_nav.html" %}
+  </div>
+</header>
+<div class="teacher-layout">
+  <aside class="teacher-sidebar">
+    <p class="eyebrow">Mugallym</p>
+    <nav aria-label="Mugallym menýusy">
+      <a href="{% url 'courses:teacher-dashboard' %}">Mugallym paneli</a>
+      <a href="{% url 'courses:teacher-results' %}">Talyplaryň test netijleri</a>
+      <a href="{% url 'courses:teacher-students' %}">Talyplaryň netijeleri</a>
+      <a href="{% url 'courses:teacher-report' 'git' %}">Git testi hasabaty</a>
+      <a href="{% url 'courses:teacher-report' 'github' %}">GitHub testi hasabaty</a>
+      <a href="{% url 'courses:teacher-report' 'docker' %}">Docker testi hasabaty</a>
+    </nav>
+  </aside>
+  <main class="teacher-main">
+    {% block teacher_content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

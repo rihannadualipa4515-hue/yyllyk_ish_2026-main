@@ -81,9 +81,9 @@
         {% if has_previous %}<a class="button button-outline" href="{% url 'courses:lesson' course.id previous_index %}">← Öňki</a>{% else %}<span></span>{% endif %}
         {% if has_next %}<a class="button button-primary" href="{% url 'courses:lesson' course.id next_index %}">Indiki →</a>{% else %}<a class="button button-primary" href="{% url 'courses:index' %}">Tamamlamak</a>{% endif %}
       </nav>
-      {% if course.id == "git" or course.id == "github" %}
+      {% if course.id == "git" or course.id == "github" or course.id == "docker" %}
       <a class="button button-primary course-quiz-link" id="course-quiz-link" href="{% url 'courses:quiz' course.id %}" hidden>
-        {% if course.id == "git" %}Test Your Git Knowledge{% else %}Test Your GitHub Knowledge{% endif %}
+        {% if course.id == "git" %}Git bilimleriňizi barlaň{% elif course.id == "github" %}GitHub bilimleriňizi barlaň{% else %}Docker bilimleriňizi barlaň{% endif %}
       </a>
       {% endif %}
     </div>

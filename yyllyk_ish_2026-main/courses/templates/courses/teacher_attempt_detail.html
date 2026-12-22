@@ -1,0 +1,43 @@
+{% extends "courses/teacher_base.html" %}
+
+{% block title %}{{ attempt.get_section_display }} test synagy — {{ attempt.user.username }}{% endblock %}
+{% block teacher_content %}
+<p class="eyebrow">Tabşyrylan testiň gözden geçirilmegi</p>
+<h1>{% if attempt.user.get_full_name %}{{ attempt.user.get_full_name }}{% else %}{{ attempt.user.username }}{% endif %}</h1>
+<p class="teacher-intro">@{{ attempt.user.username }} · {{ attempt.get_section_display }} · {{ attempt.completed_at|date:"Y-m-d H:i" }}</p>
+<section class="teacher-stats teacher-stats-compact">
+  <article class="teacher-stat"><span>Test</span><strong>{{ attempt.get_section_display }}</strong></article>
+  <article class="teacher-stat"><span>Bal</span><strong>{{ attempt.score }}%</strong></article>
+  <article class="teacher-stat"><span>Dogry</span><strong>{{ attempt.correct_count }}</strong></article>
+  <article class="teacher-stat"><span>Nädogry</span><strong>{{ attempt.incorrect_count }}</strong></article>
+  <article class="teacher-stat"><span>Jogap berilmedi</span><strong>{{ attempt.unanswered_count }}</strong></article>
+  <article class="teacher-stat"><span>Baha</span><strong>{{ attempt.grade }}</strong></article>
+  <article class="teacher-stat"><span>Ýagdaý</span><strong>{% if attempt.passed %}Geçdi{% else %}Geçmedi{% endif %}</strong></article>
+</section>
+<section class="teacher-review-list">
+  {% for question in questions %}
+  <article class="teacher-panel teacher-question">
+    <p class="eyebrow">Sorag {{ forloop.counter }} / {{ questions|length }}</p>
+    <h2>{{ question.text }}</h2>
+    <ul class="review-options">
+      {% for option in question.options %}
+      <li class="{% if option.is_wrong_selection %}is-wrong{% elif option.is_correct %}is-correct{% endif %}">
+        {{ option.text }}
+        {% if option.is_selected %}<strong> · Talyp jogaby</strong>{% endif %}
+        {% if option.is_correct %}<strong> · Dogry jogap</strong>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% if not question.is_answered %}
+    <p class="answer-feedback is-unanswered">Talyp bu soraga jogap bermedi.</p>
+    {% elif question.is_correct %}
+    <p class="answer-feedback is-correct">Talyp jogaby dogry.</p>
+    {% else %}
+    <p class="answer-feedback is-wrong">Talyp jogaby nädogry. Dogry jogap: {{ question.correct_answer }}</p>
+    {% endif %}
+    <p>{{ question.explanation }}</p>
+  </article>
+  {% endfor %}
+</section>
+<a class="button button-outline" href="{% url 'courses:teacher-student-detail' attempt.user_id %}">← Talyp netijesine gaýdyp barmak</a>
+{% endblock %}

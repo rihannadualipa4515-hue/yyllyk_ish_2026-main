@@ -84,7 +84,7 @@ py manage.py check
 
 ## Quiz ulgamy
 
-Git we GitHub sapaklarynyň ahyrynda özbaşdak wagt çäkli testler bar. Teste
+Git, GitHub we Docker sapaklarynyň ahyrynda özbaşdak wagt çäkli testler bar. Teste
 gatnaşmak we şahsy netijeleri görmek üçin hasap dörediň ýa-da hasaba giriň.
 Jogaplar serwerde barlanýar; synag taryhy diňe degişli ulanyja görkezilýär.
 `courses/quiz_data.json` soraglary we düşündirişleri saklaýar, synag
@@ -94,6 +94,29 @@ iň soňky bal, ortaça netije, synag taryhy we jogaplary gözden geçirmek bol�
 Geçiş balyny we her soraga berilýän wagty `config/settings.py` içindäki
 `QUIZ_PASSING_SCORE` we `QUIZ_SECONDS_PER_QUESTION` sazlamalary bilen üýtgediň.
 Adaty bahalar degişlilikde 50% we 30 sekuntdyr.
+
+Test synaglarynyň netijeleri `courses_quizattempt` SQLite tablisasynda saklanýar.
+Talyplaryň tamamlan test ballary mugallym panelinde awtomatik görünýär.
+Gaýtadan tabşyrmak üçin `/admin/` sahypasynda `Quiz retake permissions`
+bölüminden talypyň degişli testine bir gezeklik rugsat beriň.
+
+## Kurs maglumatlarynyň SQLite baza maglumatlary
+
+`courses/lesson_data.json` faýlyndaky 4 kurs we 98 sapak migrasiýa arkaly
+SQLite-a geçirilýär. Baza maglumatlaryny JSON faýly bilen täzeden sinhronlamak üçin:
+
+```sh
+py manage.py sync_lesson_data
+```
+
+## Mugallym paneli
+
+Mugallym paneli ähli okuwçylaryň Git, GitHub we Docker test netijelerini, synag
+taryhyny we jogap synlaryny görkezýär. Panel diňe Django-daky `teacher`
+toparyna goşulan ulanyjylara elýeterlidir. `py manage.py migrate` bu topary
+awtomatik döredýär. Mugallym hasabyny bellemek üçin `py manage.py createsuperuser`
+bilen administrator dörediň, `/admin/` sahypasynda şol administrator bilen
+giriň we ulanyjyny `teacher` toparyna goşuň.
 
 ## Daşky gurşaw sazlamalary
 

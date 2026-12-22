@@ -34,7 +34,7 @@
     try {
       return { ...initialState(), ...JSON.parse(saved) };
     } catch (error) {
-      console.error("Simulator state could not be loaded:", error);
+      console.error("Simulýator ýagdaýy ýükläp bolmady:", error);
       return initialState();
     }
   }
@@ -45,7 +45,7 @@
     try {
       return JSON.parse(saved).filter((value) => Number.isInteger(value) && value >= 0 && value < stepCount);
     } catch (error) {
-      console.error("Course progress could not be loaded:", error);
+      console.error("Kursyň öňegidişligi ýükläp bolmady:", error);
       return [];
     }
   }
@@ -200,7 +200,7 @@
       const staged = git.staged.map((file) => `  (commit üçin) ${file}`).join("\n");
       const changed = Object.keys(state.files).filter((file) => git.tracked[file] !== state.files[file] && !git.staged.includes(file)).map((file) => `  (üýtgedildi) ${file}`).join("\n");
       const untracked = Object.keys(state.files).filter((file) => !(file in git.tracked) && !git.staged.includes(file)).map((file) => `  (yzarlanmaýar) ${file}`).join("\n");
-      return [`On branch ${git.branch}`, staged && `Changes to be committed:\n${staged}`, changed && `Changes not staged:\n${changed}`, untracked && `Untracked files:\n${untracked}`, !staged && !changed && !untracked && "nothing to commit, working tree clean"].filter(Boolean).join("\n");
+      return [`Şaha: ${git.branch}`, staged && `Commit edilmeli üýtgeşmeler:\n${staged}`, changed && `Saýlanan meýdan ýaly üýtgedilmedik üýtgeşmeler:\n${changed}`, untracked && `Yzarlanmaýan faýllar:\n${untracked}`, !staged && !changed && !untracked && "Ýüklemeli täzelik ýok, iş agajy arassa"].filter(Boolean).join("\n");
     }
     if (subcommand === "add") {
       if (!rest.length) return "Ulanylyşy: git add <faýl>";
@@ -209,12 +209,12 @@
       return "";
     }
     if (subcommand === "commit") {
-      if (!git.staged.length) return "nothing to commit";
+      if (!git.staged.length) return "Ýüklemeli üýtgeşme ýok";
       const message = rest.slice(rest.indexOf("-m") + 1).join(" ").replace(/^["']|["']$/g, "") || "Okuw commit";
       git.staged.forEach((file) => { git.tracked[file] = state.files[file]; });
       git.commits.unshift({ message, branch: git.branch, files: [...git.staged] });
       git.staged = [];
-      return `[${git.branch} ${git.commits.length.toString(16).padStart(7, "0")}] ${message}\n${git.commits[0].files.length} file changed`;
+      return `[${git.branch} ${git.commits.length.toString(16).padStart(7, "0")}] ${message}\n${git.commits[0].files.length} faýl üýtgedildi`;
     }
     if (subcommand === "log") return git.commits.length ? git.commits.map((commit, i) => `commit ${String(git.commits.length - i).padStart(7, "0")}\n    ${commit.message}`).join("\n\n") : "fatal: commit tapylmady";
     if (subcommand === "branch") {

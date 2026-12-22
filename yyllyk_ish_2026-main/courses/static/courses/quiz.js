@@ -46,6 +46,11 @@
       document.getElementById("quiz-question-count").textContent = String(info.question_count);
       document.getElementById("quiz-duration").textContent = `${Math.ceil(info.duration_seconds / 60)} minut`;
       document.getElementById("quiz-pass-score").textContent = `${info.passing_score}%`;
+      const startButton = document.getElementById("start-quiz");
+      startButton.disabled = !info.can_start;
+      if (!info.can_start) {
+        showError("Bu test eýýäm tabşyryldy. Täzeden tabşyrmak üçin administrator rugsat bermeli.");
+      }
     } catch (error) {
       showError(error.message);
     }
@@ -165,13 +170,13 @@
     const feedback = document.createElement("p");
     if (!question.selected_answer) {
       feedback.className = "answer-feedback is-wrong";
-      feedback.textContent = `Soraga jogap berilmedi. The correct answer is: ${question.options.find((item) => item.id === question.correct_answer).text}`;
+      feedback.textContent = `Soraga jogap berilmedi. Dogry jogap: ${question.options.find((item) => item.id === question.correct_answer).text}`;
     } else if (question.is_correct) {
       feedback.className = "answer-feedback is-correct";
       feedback.textContent = "Jogabyňyz dogry!";
     } else {
       feedback.className = "answer-feedback is-wrong";
-      feedback.textContent = `Your answer is incorrect. The correct answer is: ${question.options.find((item) => item.id === question.correct_answer).text}`;
+      feedback.textContent = `Jogabyňyz nädogry. Dogry jogap: ${question.options.find((item) => item.id === question.correct_answer).text}`;
     }
     const explanation = document.createElement("p");
     explanation.textContent = question.explanation;

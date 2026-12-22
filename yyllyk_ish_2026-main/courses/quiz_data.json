@@ -1,6 +1,6 @@
 {
   "git": {
-    "title": "Test Your Git Knowledge",
+    "title": "Git bilimleriňizi barlaň",
     "duration_seconds_per_question": 30,
     "questions": [
       {
@@ -366,7 +366,7 @@
     ]
   },
   "github": {
-    "title": "Test Your GitHub Knowledge",
+    "title": "GitHub bilimleriňizi barlaň",
     "duration_seconds_per_question": 30,
     "questions": [
       {
@@ -1210,5 +1210,356 @@
         "difficulty": "medium"
       }
     ]
+  },
+  "docker": {
+  "title": "Docker bilimleriňizi barlaň",
+  "duration_seconds_per_question": 30,
+  "questions": [
+    {
+      "id": "docker-01",
+      "text": "Docker image bilen konteýneriň tapawudy näme?",
+      "options": [
+        {"id": "a", "text": "Image — şablon, konteýner — şol şablondan döredilen işleýän nusga"},
+        {"id": "b", "text": "Image — işleýän programma, konteýner — onuň çeşme kody"},
+        {"id": "c", "text": "Ikisi hem diňe Docker Hub-da saklanýar"},
+        {"id": "d", "text": "Konteýner image-leri saklaýar"}
+      ],
+      "correct_answer": "a",
+      "explanation": "Image programmanyň şablonydyr; konteýner şol image-den döredilip işleýär.",
+      "section": "docker",
+      "lesson_slug": "1-docker-n-me-we-n-me-in-gerek",
+      "difficulty": "easy"
+    },
+    {
+      "id": "docker-02",
+      "text": "Docker-iň işleýändigini ýönekeý barlamak üçin haýsy buýruk ulanylýar?",
+      "options": [
+        {"id": "a", "text": "docker check"},
+        {"id": "b", "text": "docker run hello-world"},
+        {"id": "c", "text": "docker start version"},
+        {"id": "d", "text": "docker image test"}
+      ],
+      "correct_answer": "b",
+      "explanation": "hello-world image-i synag konteýnerini işletmek üçin ulanylýar.",
+      "section": "docker",
+      "lesson_slug": "2-ilkinji-konte-neri-i-letmek",
+      "difficulty": "easy"
+    },
+    {
+      "id": "docker-03",
+      "text": "docker run buýrugyndaky -d opsiýasy näme edýär?",
+      "options": [
+        {"id": "a", "text": "Konteýneri pozýar"},
+        {"id": "b", "text": "Image-i ýükläp alýar"},
+        {"id": "c", "text": "Konteýneri fonda işletýär"},
+        {"id": "d", "text": "Konteýneriň toruny aýyrýar"}
+      ],
+      "correct_answer": "c",
+      "explanation": "-d (detach) konteýneri terminaldan aýryp, fonda işletmäge mümkinçilik berýär.",
+      "section": "docker",
+      "lesson_slug": "3-konte-neri-fonda-i-letmek-dit",
+      "difficulty": "easy"
+    },
+    {
+      "id": "docker-04",
+      "text": "Diňe işleýän konteýnerleriň sanawyny haýsy buýruk görkezýär?",
+      "options": [
+        {"id": "a", "text": "docker ps"},
+        {"id": "b", "text": "docker images"},
+        {"id": "c", "text": "docker logs"},
+        {"id": "d", "text": "docker list"}
+      ],
+      "correct_answer": "a",
+      "explanation": "docker ps işleýän konteýnerleri görkezýär; docker ps -a duruzylanlaryny hem goşýar.",
+      "section": "docker",
+      "lesson_slug": "4-i-le-n-konte-nerleri-g-rmek-we-saklamak",
+      "difficulty": "easy"
+    },
+    {
+      "id": "docker-05",
+      "text": "Täze konteýneriň adyny web diýip bellemek üçin haýsy opsiýa ulanylýar?",
+      "options": [
+        {"id": "a", "text": "--image web"},
+        {"id": "b", "text": "--name web"},
+        {"id": "c", "text": "--container-id web"},
+        {"id": "d", "text": "--tag web"}
+      ],
+      "correct_answer": "b",
+      "explanation": "docker run buýrugyndaky --name opsiýasy konteýneriň adyny belleýär.",
+      "section": "docker",
+      "lesson_slug": "5-konte-nere-at-bermek-name",
+      "difficulty": "easy"
+    },
+    {
+      "id": "docker-06",
+      "text": "Duran konteýneri täzeden işletmek üçin haýsy buýruk ulanylýar?",
+      "options": [
+        {"id": "a", "text": "docker build"},
+        {"id": "b", "text": "docker pull"},
+        {"id": "c", "text": "docker start"},
+        {"id": "d", "text": "docker tag"}
+      ],
+      "correct_answer": "c",
+      "explanation": "docker start öň döredilen we duran konteýneri gaýtadan işe goýýar.",
+      "section": "docker",
+      "lesson_slug": "6-konteyneri-rmek-we-t-zeden-i-letmek",
+      "difficulty": "easy"
+    },
+    {
+      "id": "docker-07",
+      "text": "Docker Hub-dan nginx image-ini çekip almak üçin haýsy buýruk dogry?",
+      "options": [
+        {"id": "a", "text": "docker pull nginx"},
+        {"id": "b", "text": "docker run images nginx"},
+        {"id": "c", "text": "docker get nginx"},
+        {"id": "d", "text": "docker download nginx"}
+      ],
+      "correct_answer": "a",
+      "explanation": "docker pull image-i registry-den, adatça Docker Hub-dan ýükläp alýar.",
+      "section": "docker",
+      "lesson_slug": "7-image-lar-kl-m-k-we-sanaw",
+      "difficulty": "easy"
+    },
+    {
+      "id": "docker-08",
+      "text": "Image adynda aýratyn tag görkezilmese, adatça haýsy tag ulanylýar?",
+      "options": [
+        {"id": "a", "text": "stable"},
+        {"id": "b", "text": "latest"},
+        {"id": "c", "text": "current"},
+        {"id": "d", "text": "default"}
+      ],
+      "correct_answer": "b",
+      "explanation": "Tag görkezilmedik ýagdaýynda Docker latest tag-yny ulanýar; bu bellik hökmany suratda iň täze wersiýa diýmek däldir.",
+      "section": "docker",
+      "lesson_slug": "8-tag-lar-image-wersi-alary",
+      "difficulty": "easy"
+    },
+    {
+      "id": "docker-09",
+      "text": "docker run -p 8080:80 nginx buýrugynda portlaryň baglanyşygy nähili?",
+      "options": [
+        {"id": "a", "text": "Host 80 porty konteýneriň 8080 portuna"},
+        {"id": "b", "text": "Host 8080 porty konteýneriň 80 portuna"},
+        {"id": "c", "text": "Iki port hem diňe host-da açylýar"},
+        {"id": "d", "text": "Bu opsiýa diňe UDP portlaryny açýar"}
+      ],
+      "correct_answer": "b",
+      "explanation": "-p host_port:container_port görnüşinde ýazylýar.",
+      "section": "docker",
+      "lesson_slug": "9-portlar-konte-neri-da-arky-d-n-a-mak",
+      "difficulty": "medium"
+    },
+    {
+      "id": "docker-10",
+      "text": "Host papkasyny konteýneriň içine birikdirmek üçin haýsy docker run opsiýasy ulanylýar?",
+      "options": [
+        {"id": "a", "text": "-p"},
+        {"id": "b", "text": "--restart"},
+        {"id": "c", "text": "-v"},
+        {"id": "d", "text": "--name"}
+      ],
+      "correct_answer": "c",
+      "explanation": "-v host ýoly bilen konteýneriň içindäki ýoly baglanyşdyrýar.",
+      "section": "docker",
+      "lesson_slug": "10-konte-ner-bilen-fa-l-pa-la-mak-v",
+      "difficulty": "medium"
+    },
+    {
+      "id": "docker-11",
+      "text": "Işleýän konteýneriň içinde buýruk işletmek üçin haýsy Docker buýrugy ulanylýar?",
+      "options": [
+        {"id": "a", "text": "docker exec"},
+        {"id": "b", "text": "docker build"},
+        {"id": "c", "text": "docker commit"},
+        {"id": "d", "text": "docker image"}
+      ],
+      "correct_answer": "a",
+      "explanation": "docker exec işleýän konteýneriň içinde täze proses ýa-da shell açýar.",
+      "section": "docker",
+      "lesson_slug": "11-i-le-n-konte-neri-i-ine-girmek-exec",
+      "difficulty": "medium"
+    },
+    {
+      "id": "docker-12",
+      "text": "Konteýneriň çykyş ýazgylaryny görmek üçin haýsy buýruk ulanylýar?",
+      "options": [
+        {"id": "a", "text": "docker history"},
+        {"id": "b", "text": "docker logs"},
+        {"id": "c", "text": "docker ps"},
+        {"id": "d", "text": "docker inspect"}
+      ],
+      "correct_answer": "b",
+      "explanation": "docker logs konteýneriň stdout we stderr çykyşlaryny görkezýär.",
+      "section": "docker",
+      "lesson_slug": "12-loglar-konte-ner-n-me-ed-r",
+      "difficulty": "easy"
+    },
+    {
+      "id": "docker-13",
+      "text": "Docker Hub hususy repository-lerinden image çekmek üçin ilki haýsy buýruk bilen girmek gerek?",
+      "options": [
+        {"id": "a", "text": "docker connect"},
+        {"id": "b", "text": "docker auth"},
+        {"id": "c", "text": "docker login"},
+        {"id": "d", "text": "docker registry"}
+      ],
+      "correct_answer": "c",
+      "explanation": "docker login registry hasabyna autentifikasiýa edýär.",
+      "section": "docker",
+      "lesson_slug": "13-registry-ler-we-image-atlary",
+      "difficulty": "easy"
+    },
+    {
+      "id": "docker-14",
+      "text": "Dockerfile-daky FROM görkezmesi näme üçin ulanylýar?",
+      "options": [
+        {"id": "a", "text": "Esas image-i saýlamak üçin"},
+        {"id": "b", "text": "Konteýneriň adyny bellemek üçin"},
+        {"id": "c", "text": "Host portuny açmak üçin"},
+        {"id": "d", "text": "Konteýner loglaryny pozmak üçin"}
+      ],
+      "correct_answer": "a",
+      "explanation": "FROM görkezmesi dörediljek image üçin başlangyç esas image-i belleýär.",
+      "section": "docker",
+      "lesson_slug": "14-dockerfile-z-image-i-izi-gurmak",
+      "difficulty": "easy"
+    },
+    {
+      "id": "docker-15",
+      "text": "Häzirki papkadaky Dockerfile-dan image gurup, oňa myimage adyny bermek üçin haýsy buýruk dogry?",
+      "options": [
+        {"id": "a", "text": "docker run -t myimage"},
+        {"id": "b", "text": "docker build -t myimage ."},
+        {"id": "c", "text": "docker pull myimage ."},
+        {"id": "d", "text": "docker image create myimage"}
+      ],
+      "correct_answer": "b",
+      "explanation": "docker build image gurýar, -t onuň adyny/tagyny berýär, ahyrky nokat bolsa häzirki papkany build context edýär.",
+      "section": "docker",
+      "lesson_slug": "15-image-gurmak-we-docker-hub-a-klemek",
+      "difficulty": "medium"
+    },
+    {
+      "id": "docker-16",
+      "text": "Baglanyşykly konteýner pozulsa-da Docker volume-daky maglumat bilen näme bolýar?",
+      "options": [
+        {"id": "a", "text": "Volume özi hem hemişe pozulýar"},
+        {"id": "b", "text": "Maglumat Docker image-ine göçýär"},
+        {"id": "c", "text": "Volume aýratyn saklanýar we maglumat galýar"},
+        {"id": "d", "text": "Docker ähli konteýnerleri duruzýar"}
+      ],
+      "correct_answer": "c",
+      "explanation": "Volume konteýneriň ýaşaýyş möhletinden aýratyn dolandyrylýan maglumat ammarydyr.",
+      "section": "docker",
+      "lesson_slug": "16-volume-lar-maglumaty-goramak",
+      "difficulty": "medium"
+    },
+    {
+      "id": "docker-17",
+      "text": "docker run buýrugynda volume-i birikdirmek üçin maslahat berilýän --mount görnüşine mysal haýsy?",
+      "options": [
+        {"id": "a", "text": "--mount source=mydata,destination=/data"},
+        {"id": "b", "text": "--mount port=80"},
+        {"id": "c", "text": "--mount image=mydata"},
+        {"id": "d", "text": "--mount name=/data"}
+      ],
+      "correct_answer": "a",
+      "explanation": "--mount source bilen Docker volume-i, destination bilen konteýneriň içindäki ýoly görkezýär.",
+      "section": "docker",
+      "lesson_slug": "17-volume-i-konte-nere-birikdirmek-mount",
+      "difficulty": "medium"
+    },
+    {
+      "id": "docker-18",
+      "text": "Bir Docker network-a birikdirilen konteýnerler adatça näme edip bilýär?",
+      "options": [
+        {"id": "a", "text": "Diňe bir host portuny ulanyp bilýär"},
+        {"id": "b", "text": "Network arkaly biri-biri bilen habarlaşyp bilýär"},
+        {"id": "c", "text": "Diňe şol bir image-den bolmaly"},
+        {"id": "d", "text": "Awtomatik şol bir faýl ulgamyny paýlaşýar"}
+      ],
+      "correct_answer": "b",
+      "explanation": "Docker network konteýnerleriň özara aragatnaşygyny üpjün edýär we olary izolirläp bilýär.",
+      "section": "docker",
+      "lesson_slug": "18-docker-network-konte-nerleri-aragatna-ygy",
+      "difficulty": "medium"
+    },
+    {
+      "id": "docker-19",
+      "text": "Özbaşdak Docker network döretmek üçin haýsy buýruk ulanylýar?",
+      "options": [
+        {"id": "a", "text": "docker network create"},
+        {"id": "b", "text": "docker network run"},
+        {"id": "c", "text": "docker create network"},
+        {"id": "d", "text": "docker compose network"}
+      ],
+      "correct_answer": "a",
+      "explanation": "docker network create ulanyja degişli network döredýär.",
+      "section": "docker",
+      "lesson_slug": "19-z-network-i-iz-programmany-izol-asi-a-etmek",
+      "difficulty": "medium"
+    },
+    {
+      "id": "docker-20",
+      "text": "Docker Swarm näme üçin ulanylýar?",
+      "options": [
+        {"id": "a", "text": "Bir image-iň faýllaryny redaktirlemek üçin"},
+        {"id": "b", "text": "Birnäçe Docker host-yny topar edip dolandyrmak üçin"},
+        {"id": "c", "text": "Konteýner loglaryny pozmak üçin"},
+        {"id": "d", "text": "Dockerfile-i awtomatik ýazmak üçin"}
+      ],
+      "correct_answer": "b",
+      "explanation": "Swarm birnäçe Docker node-yny klaster görnüşinde dolandyryp, hyzmatlary ýerleşdirýär.",
+      "section": "docker",
+      "lesson_slug": "20-docker-swarm-k-p-serwerli-dolandyry",
+      "difficulty": "medium"
+    },
+    {
+      "id": "docker-21",
+      "text": "Docker Swarm-da service nämäni aňladýar?",
+      "options": [
+        {"id": "a", "text": "Swarm klasterinde isleýän sanyndaky konteýner task-laryny dolandyrýan deklaratiw iş ýüki"},
+        {"id": "b", "text": "Docker Hub-daky image tag-y"},
+        {"id": "c", "text": "Diňe bir host-daky lokal volume"},
+        {"id": "d", "text": "Dockerfile-daky COPY buýrugy"}
+      ],
+      "correct_answer": "a",
+      "explanation": "Swarm service konteýnerleriň isleýän ýagdaýyny we replika sanyny dolandyrýar.",
+      "section": "docker",
+      "lesson_slug": "21-swarm-da-hyzmat-service-i-letmek",
+      "difficulty": "hard"
+    },
+    {
+      "id": "docker-22",
+      "text": "Django taslamasyny Docker Compose bilen işletmegiň esasy maksady näme?",
+      "options": [
+        {"id": "a", "text": "Birnäçe hyzmaty we konfigurasiýany bilelikde kesgitläp işletmek"},
+        {"id": "b", "text": "Django maglumat bazasyny awtomatik pozmak"},
+        {"id": "c", "text": "Docker image-lerini diňe el bilen çekmek"},
+        {"id": "d", "text": "Konteýner portlaryny hemişelik ýapmak"}
+      ],
+      "correct_answer": "a",
+      "explanation": "Compose YAML konfigurasiýasynda programma we onuň hyzmatlaryny beýan edip bilelikde işletmäge kömek edýär.",
+      "section": "docker",
+      "lesson_slug": "23-django-taslamasyny-docker-compose-bilen-isletmek",
+      "difficulty": "medium"
+    },
+    {
+      "id": "docker-23",
+      "text": "Konteýneriň içindäki maglumatlary hemişelik saklamak üçin iň laýyk çözgüt haýsy?",
+      "options": [
+        {"id": "a", "text": "Diňe docker logs ulanmak"},
+        {"id": "b", "text": "Docker volume ulanmak"},
+        {"id": "c", "text": "Konteýneriň adyny üýtgetmek"},
+        {"id": "d", "text": "Image tag-y aýyrmak"}
+      ],
+      "correct_answer": "b",
+      "explanation": "Volume konteýner aýrylsa-da maglumatlary konteýnerden aýratyn saklaýar.",
+      "section": "docker",
+      "lesson_slug": "22-k-mek-ulgamy-we-jemle-ji",
+      "difficulty": "easy"
+    }
+  ]
   }
 }
