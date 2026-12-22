@@ -1,8 +1,10 @@
 from django.contrib.auth import views as auth_views
+from django.conf import settings
 from django.urls import path
 
 from . import views
 from . import teacher_views
+from .rate_limit import rate_limit
 from .views import TurkmenAuthenticationForm
 
 
@@ -13,9 +15,11 @@ urlpatterns = [
     path("health/", views.health, name="health"),
     path(
         "accounts/login/",
-        auth_views.LoginView.as_view(
-            template_name="courses/login.html",
-            authentication_form=TurkmenAuthenticationForm,
+        rate_limit(settings.LOGIN_RATE_LIMIT, scope="login")(
+            auth_views.LoginView.as_view(
+                template_name="courses/login.html",
+                authentication_form=TurkmenAuthenticationForm,
+            )
         ),
         name="login",
     ),

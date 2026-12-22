@@ -3,6 +3,12 @@
 !.vscode/extensions.json
 .idea
 .DS_Store
+.env
+.env.*
+!.env.example
+backups/
+*.log
+media/
 *.suo
 *.ntvs*
 *.njsproj
@@ -13,5 +19,7 @@
 __pycache__/
 *.py[cod]
 *.sqlite3
+.coverage
+.coverage.*
 .venv/
 staticfiles/

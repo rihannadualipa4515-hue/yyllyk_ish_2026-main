@@ -1,10 +1,15 @@
 import json
+import sqlite3
+import tempfile
+from contextlib import closing
 from copy import deepcopy
 from datetime import timedelta
+from pathlib import Path
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
-from django.test import TestCase
+from django.core.management import call_command
+from django.test import Client, TestCase, TransactionTestCase
 from django.urls import reverse
 from django.utils import timezone
 
@@ -95,7 +100,7 @@ class CoursePagesTests(TestCase):
         response = self.client.get(reverse("courses:health"))
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Kurs sany: 4")
+        self.assertEqual(response.json(), {"status": "ok", "course_count": 4})
 
     def test_every_lesson_route_is_reachable(self):
         for course in get_courses():
@@ -126,6 +131,47 @@ class CoursePagesTests(TestCase):
             reverse("courses:lesson", args=["django-git-diploma", 0])
         )
         self.assertContains(response, "Git-iň kompýuterinizde")
+
+    def test_seed_command_does_not_reset_existing_accounts_or_create_shared_passwords(self):
+        existing = get_user_model().objects.create_user(
+            username="222201",
+            password="existing-password-that-must-not-change",
+            is_staff=True,
+        )
+        call_command("seed_student_accounts")
+        existing.refresh_from_db()
+        new_user = get_user_model().objects.get(username="222202")
+        self.assertTrue(existing.check_password("existing-password-that-must-not-change"))
+        self.assertTrue(existing.is_staff)
+        self.assertFalse(new_user.has_usable_password())
+
+    def test_lesson_sync_is_repeatable_and_keeps_unlisted_courses(self):
+        extra_course = Course.objects.create(
+            id="locally-added",
+            title="Locally added",
+            intro="Preserve this course",
+        )
+        initial_lesson_count = Lesson.objects.count()
+        call_command("sync_lesson_data")
+        call_command("sync_lesson_data")
+        self.assertEqual(Lesson.objects.count(), initial_lesson_count)
+        self.assertTrue(Course.objects.filter(pk=extra_course.pk).exists())
+
+class DatabaseBackupTests(TransactionTestCase):
+    def test_sqlite_backup_command_creates_integrity_checked_snapshot(self):
+        with tempfile.TemporaryDirectory() as directory:
+            call_command("backup_database", directory=Path(directory))
+            backups = list(Path(directory).glob("db-backup-*.sqlite3"))
+            self.assertEqual(len(backups), 1)
+            with closing(sqlite3.connect(backups[0])) as backup:
+                self.assertEqual(
+                    backup.execute("PRAGMA integrity_check").fetchone()[0],
+                    "ok",
+                )
+                self.assertGreater(
+                    backup.execute("SELECT COUNT(*) FROM courses_course").fetchone()[0],
+                    0,
+                )
 
 
 class QuizDataTests(TestCase):
@@ -209,6 +255,18 @@ class QuizViewsTests(TestCase):
         self.assertEqual(allowed.status_code, 201)
         permission.refresh_from_db()
         self.assertFalse(permission.allowed)
+
+    def test_starting_again_reuses_unfinished_attempt(self):
+        self.client.force_login(self.user)
+        first = self.start_attempt()
+        second = self.start_attempt()
+        self.assertEqual(first.status_code, 201)
+        self.assertEqual(second.status_code, 200)
+        self.assertEqual(
+            second.json()["attempt_id"],
+            first.json()["attempt_id"],
+        )
+        self.assertEqual(QuizAttempt.objects.filter(user=self.user).count(), 1)
 
     def test_quiz_and_results_require_authentication(self):
         quiz_response = self.client.get(reverse("courses:quiz", args=["git"]))
@@ -303,6 +361,52 @@ class QuizViewsTests(TestCase):
         attempt = QuizAttempt.objects.get(pk=attempt_id)
         self.assertEqual(attempt.user, self.user)
         self.assertEqual(attempt.submitted_answers, answers)
+
+    def test_invalid_quiz_answers_are_rejected_and_completed_result_is_immutable(self):
+        self.client.force_login(self.user)
+        attempt_id = self.start_attempt().json()["attempt_id"]
+        submit_url = reverse("courses:quiz-submit", args=[attempt_id])
+        invalid = self.client.post(
+            submit_url,
+            data=json.dumps({"answers": {"not-a-question": "a"}}),
+            content_type="application/json",
+        )
+        self.assertEqual(invalid.status_code, 400)
+
+        valid = self.client.post(
+            submit_url,
+            data=json.dumps({"answers": {"git-01": "a"}}),
+            content_type="application/json",
+        )
+        self.assertEqual(valid.status_code, 200)
+        duplicate = self.client.post(
+            submit_url,
+            data=json.dumps({"answers": {"git-01": "not-an-option"}}),
+            content_type="application/json",
+        )
+        self.assertEqual(duplicate.status_code, 200)
+        self.assertEqual(duplicate.json()["score"], valid.json()["score"])
+        self.assertEqual(
+            QuizAttempt.objects.get(pk=attempt_id).submitted_answers,
+            {"git-01": "a"},
+        )
+
+    def test_quiz_start_is_rate_limited(self):
+        self.client.force_login(self.user)
+        for attempt_number in range(5):
+            with self.subTest(attempt_number=attempt_number):
+                self.assertIn(self.start_attempt().status_code, (200, 201))
+        limited = self.start_attempt()
+        self.assertEqual(limited.status_code, 429)
+        self.assertEqual(limited.json()["error"], "Haýyşlaryň sany çäklendirildi. Biraz garaşyň.")
+
+    def test_login_requires_csrf_token(self):
+        csrf_client = Client(enforce_csrf_checks=True)
+        response = csrf_client.post(
+            reverse("courses:login"),
+            {"username": "student", "password": "test-password-123"},
+        )
+        self.assertEqual(response.status_code, 403)
 
     def test_attempt_cannot_be_submitted_or_reviewed_by_another_user(self):
         self.client.force_login(self.user)

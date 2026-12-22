@@ -6,15 +6,20 @@ from django.conf import settings
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
-from django.db import transaction
+from django.db import DatabaseError, transaction
 from django.db.models import Avg
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
+import logging
 
 from .data import get_course, get_courses, get_lesson_course, get_lesson_index, get_quiz
 from .models import QuizAttempt, QuizRetakePermission
+from .rate_limit import rate_limit
+
+
+logger = logging.getLogger(__name__)
 
 
 class TurkmenUserCreationForm(UserCreationForm):
@@ -24,7 +29,9 @@ class TurkmenUserCreationForm(UserCreationForm):
         self.fields["password1"].label = "Parol"
         self.fields["password2"].label = "Paroly gaýtalaň"
         self.fields["username"].help_text = ""
-        self.fields["password1"].help_text = ""
+        self.fields["password1"].help_text = (
+            "Iň azyndan 12 belgili, giňden ulanylmaýan parol saýlaň."
+        )
         self.fields["password2"].help_text = ""
 
 
@@ -83,9 +90,17 @@ def learn(request, course_id, step_index=0):
 
 
 def health(request):
-    return render(request, "courses/health.html", {"course_count": len(get_courses())})
+    try:
+        from .models import Course
+
+        course_count = Course.objects.count()
+    except DatabaseError:
+        logger.exception("Health check could not query the database")
+        return JsonResponse({"status": "unavailable"}, status=503)
+    return JsonResponse({"status": "ok", "course_count": course_count})
 
 
+@rate_limit(settings.REGISTRATION_RATE_LIMIT, scope="registration")
 def register(request):
     if request.user.is_authenticated:
         return redirect("courses:index")
@@ -170,6 +185,11 @@ def _attempt_result(attempt):
     }
 
 
+def _quiz_request_error(code, message):
+    logger.warning("Quiz request rejected: %s", code)
+    return JsonResponse({"error": message}, status=400)
+
+
 @login_required
 @require_GET
 def quiz_info(request, section):
@@ -201,6 +221,7 @@ def quiz_info(request, section):
 
 
 @login_required
+@rate_limit(settings.QUIZ_START_RATE_LIMIT, scope="quiz-start", identity="user")
 @require_POST
 def start_quiz(request, section):
     quiz = get_quiz(section)
@@ -209,69 +230,86 @@ def start_quiz(request, section):
     try:
         payload = json.loads(request.body)
     except JSONDecodeError:
-        return JsonResponse({"error": "Nädogry JSON maglumat."}, status=400)
+        return _quiz_request_error("invalid_json", "Nädogry JSON maglumat.")
     if not isinstance(payload, dict):
-        return JsonResponse({"error": "Test bölümi görkezilmedi."}, status=400)
+        return _quiz_request_error("invalid_payload", "Test bölümi görkezilmedi.")
     if payload.get("section") != section:
-        return JsonResponse({"error": "Test bölümi gabat gelenok."}, status=400)
+        return _quiz_request_error("section_mismatch", "Test bölümi gabat gelenok.")
 
     with transaction.atomic():
         permission = QuizRetakePermission.objects.select_for_update().filter(
             user=request.user,
             section=section,
         ).first()
-        completed_attempt_exists = QuizAttempt.objects.filter(
+        active_attempt = QuizAttempt.objects.filter(
             user=request.user,
             section=section,
-            completed_at__isnull=False,
-        ).exists()
-        if completed_attempt_exists and not (permission and permission.allowed):
-            return JsonResponse(
-                {"error": "Bu test eýýäm tabşyryldy. Täzeden tabşyrmak üçin administrator rugsat bermeli."},
-                status=403,
-            )
-        if permission and permission.allowed:
-            permission.allowed = False
-            permission.granted_by = None
-            permission.granted_at = None
-            permission.save(update_fields=["allowed", "granted_by", "granted_at"])
+            completed_at__isnull=True,
+        ).order_by("started_at").first()
+        if active_attempt:
+            attempt = active_attempt
+        else:
+            completed_attempt_exists = QuizAttempt.objects.filter(
+                user=request.user,
+                section=section,
+                completed_at__isnull=False,
+            ).exists()
+            if completed_attempt_exists and not (permission and permission.allowed):
+                return JsonResponse(
+                    {"error": "Bu test eýýäm tabşyryldy. Täzeden tabşyrmak üçin administrator rugsat bermeli."},
+                    status=403,
+                )
+            if permission and permission.allowed:
+                permission.allowed = False
+                permission.granted_by = None
+                permission.granted_at = None
+                permission.save(
+                    update_fields=["allowed", "granted_by", "granted_at"]
+                )
 
-    questions = []
-    for question in quiz["questions"]:
-        snapshot = dict(question)
-        snapshot["lesson_course"] = get_lesson_course(section, question["lesson_slug"])
-        questions.append(snapshot)
-    duration = len(questions) * settings.QUIZ_SECONDS_PER_QUESTION
-    attempt = QuizAttempt.objects.create(
-        user=request.user,
-        section=section,
-        duration_seconds=duration,
-        total_questions=len(questions),
-        question_snapshot=questions,
-    )
+            questions = []
+            for question in quiz["questions"]:
+                snapshot = dict(question)
+                snapshot["lesson_course"] = get_lesson_course(
+                    section, question["lesson_slug"]
+                )
+                questions.append(snapshot)
+            duration = len(questions) * settings.QUIZ_SECONDS_PER_QUESTION
+            attempt = QuizAttempt.objects.create(
+                user=request.user,
+                section=section,
+                duration_seconds=duration,
+                total_questions=len(questions),
+                question_snapshot=questions,
+            )
+
     return JsonResponse(
         {
             "attempt_id": attempt.id,
             "started_at": attempt.started_at.isoformat(),
-            "duration_seconds": duration,
-            "questions": [_public_question(question, section) for question in questions],
+            "duration_seconds": attempt.duration_seconds,
+            "questions": [
+                _public_question(question, section)
+                for question in attempt.question_snapshot
+            ],
         },
-        status=201,
+        status=200 if active_attempt else 201,
     )
 
 
 @login_required
+@rate_limit(settings.QUIZ_SUBMIT_RATE_LIMIT, scope="quiz-submit", identity="user")
 @require_POST
 def submit_quiz(request, attempt_id):
     try:
         payload = json.loads(request.body)
     except JSONDecodeError:
-        return JsonResponse({"error": "Nädogry JSON maglumat."}, status=400)
+        return _quiz_request_error("invalid_json", "Nädogry JSON maglumat.")
     if not isinstance(payload, dict):
-        return JsonResponse({"error": "Jogaplar sanawy zerur."}, status=400)
+        return _quiz_request_error("invalid_payload", "Jogaplar sanawy zerur.")
     answers = payload.get("answers")
     if not isinstance(answers, dict):
-        return JsonResponse({"error": "Jogaplar sanawy zerur."}, status=400)
+        return _quiz_request_error("answers_not_object", "Jogaplar sanawy zerur.")
 
     with transaction.atomic():
         attempt = get_object_or_404(
@@ -284,16 +322,16 @@ def submit_quiz(request, attempt_id):
 
         known_questions = {question["id"]: question for question in attempt.question_snapshot}
         if any(question_id not in known_questions for question_id in answers):
-            return JsonResponse({"error": "Näbelli sorag görkezildi."}, status=400)
+            return _quiz_request_error("unknown_question", "Näbelli sorag görkezildi.")
         normalized = {}
         for question_id, selected_id in answers.items():
             option_ids = {
                 option["id"] for option in known_questions[question_id]["options"]
             }
             if selected_id is not None and not isinstance(selected_id, str):
-                return JsonResponse({"error": "Jogap görnüşi nädogry."}, status=400)
+                return _quiz_request_error("invalid_answer_type", "Jogap görnüşi nädogry.")
             if selected_id not in (None, "") and selected_id not in option_ids:
-                return JsonResponse({"error": "Näbelli jogap saýlandy."}, status=400)
+                return _quiz_request_error("unknown_answer", "Näbelli jogap saýlandy.")
             normalized[question_id] = selected_id or None
 
         expired = (

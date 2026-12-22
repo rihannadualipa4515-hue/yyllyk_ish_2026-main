@@ -17,9 +17,9 @@ Programma iki bölekden durýar:
 
 > **Möhüm:** brauzerdäki terminal hakyky ulgam terminaly däldir. `git`, `gh` we
 > `docker` buýruklarynyň netijeleri JavaScript simulýatory tarapyndan döredilýär;
-> buýruklar kompýuterde, GitHub-da ýa-da Docker daemon-da işledilmeýär. Diňe
-> taslamanyň kökünde berlen Docker Compose görkezmeleri hakyky Django
-> programmasyny konteýnerde işletmek üçin niýetlenendir.
+> buýruklar kompýuterde, GitHub-da ýa-da Docker daemon-da işledilmeýär. Taslama
+> Docker/Compose ýerleşdiriş gurallaryny öz içine almaýar; web programmasy
+> Python/Django gurşawynda gönüden-göni işletmek üçin niýetlenýär.
 
 ## 2. Kurslaryň mazmuny
 
@@ -44,7 +44,8 @@ tabşyrygyň buýrugyny barlaýan `check` nusgasy bolýar. Käbir sapaklarda
 - Django 5.2 (`requirements.txt` faýlynda `Django>=5.2,<6.0`)
 - Döwrebap web-brauzer: JavaScript, `localStorage` we `<dialog>` goldawy bolan
   brauzer
-- Docker usuly üçin Docker Desktop ýa-da Docker Engine we Docker Compose v2
+- Docker kursundaky hakyky maşyn mysallary üçin Docker Desktop ýa-da Docker
+  Engine we Docker Compose v2
 
 Frontend üçin aýratyn Node.js gurnamak talap edilmeýär: JavaScript we CSS
 faýllary Django-nyň statik faýllary hökmünde hyzmat edilýär.
@@ -54,33 +55,46 @@ faýllary Django-nyň statik faýllary hökmünde hyzmat edilýär.
 ```text
 manage.py                    Django dolandyryş buýruklarynyň giriş faýly
 requirements.txt             Python baglylyklary
-Dockerfile                   Django programmasy üçin Docker image-iň gurluşy
-docker-compose.yml           Web hyzmaty we SQLite volume sazlamasy
-.dockerignore                Docker image-e goşulmaly däl faýllar
+requirements-dev.txt         Coverage bilen ösüş/test baglylyklary
+.env.example                 Önümçilik daşky gurşaw üýtgeýjileriniň nusgasy
 README.md                    Gysga gurnama we işletme gollanmasy
 resminama.md                 Şu giňişleýin taslama resminamasy
 config/
-  settings.py                Django we daşky gurşaw sazlamalary
+  settings.py                Lokal ösüş sazlamalary
+  settings_production.py     Gizlin açar/HTTPS talaply önümçilik sazlamalary
+  logging.py                 JSON konsol log formatter-i
   urls.py                    Taslamanyň esasy URL ugrukdyryjysy
   asgi.py                    ASGI programma giriş nokady
   wsgi.py                    WSGI programma giriş nokady
 courses/
   data.py                    lesson_data.json maglumatlaryny ýükleýji
   lesson_data.json           Kurslar, sapaklar, mysallar we tabşyryklar
+  quiz_data.json             Git, GitHub we Docker test mazmuny
+  models.py                  Kurs, sapak, quiz attempt, retake we rate-limit modelleri
   urls.py                    Okuw programmasynyň URL salgylary
-  views.py                   Sahypa maglumatlaryny taýýarlaýan Django view-lary
+  views.py                   Okuw, auth, quiz, health we talyp netijeleri
+  teacher_views.py           Mugallym paneli/hasabat view-lary
+  management/commands/       JSON sync, seed we SQLite backup buýruklary
   tests.py                   Django testleri
-  templates/courses/         Baş sahypa, okuw sahypasy we saglyk sahypasy
+  templates/courses/         Okuw, netijeler, admin däl mugallym we säwlik sahypalary
   static/courses/app.js      Terminal simulýatory we UI hereketleri
   static/courses/styles.css  Sahypalaryň görnüşi we responsive ýerleşişi
 scripts/
   run_fullscreen.bat         Windows-da doly ekran skriptiniň gysga ýoly
   run_fullscreen.ps1         Django serwerini we kiosk brauzerini açýar
+  restore_sqlite_backup.py   Barlanan SQLite backup-y tassyklap dikeltmek
+deploy/
+  nginx.conf.example         HTTPS reverse-proxy başlangyç nusgasy
+  learning-app.service.example systemd hyzmatynyň nusgasy
+gunicorn.conf.py             Bir worker bilen önümçilik WSGI serwer sazlamasy
+.github/workflows/ci.yml     Test, coverage we production check
 ```
 
-Kurs mazmuny maglumat bazasynda däl-de, JSON faýlynda ýerleşýär. Taslamanyň
-SQLite maglumat bazasy Django-nyň öz hyzmatlary üçin ulanylýar; programmada
-kurslar ýa-da ulanyjylar üçin aýratyn Django modeli döredilmedik.
+Kurs/sapaklaryň çeşme mazmuny JSON faýllarynda; sinhronlamak olary `Course`/
+`Lesson` modellerine idempotent görnüşde geçirýär. Ulanyjylar Django auth
+modelinde, test taryhy `QuizAttempt` içinde, gaýtadan tabşyrma rugsady we
+rate-limit hasaplaýjylary hem SQLite-da saklanýar. JSON-daky soraglar test
+başlananda snapshot edilýär, soňra mazmun üýtgese-de öňki synag taryhy galýar.
 
 ## 5. Programmanyň işleýiş akymy
 
@@ -104,7 +118,11 @@ kurslar ýa-da ulanyjylar üçin aýratyn Django modeli döredilmedik.
 | URL | Netije |
 |---|---|
 | `/` | Ähli kurslaryň sanawy |
-| `/health/` | Saglyk sahypasy; işleýän kurslaryň sanyny görkezýär |
+| `/health/` | SQLite bilen kurs tablisasy bar bolsa JSON `status: ok`; näsazlykda 503 |
+| `/accounts/login/`, `/accounts/register/` | Giriş we hasaba alyş |
+| `/results/` | Diňe giriş eden talybyň netijeleri |
+| `/quiz/<git|github|docker>/` | Wagt çäkli test |
+| `/teacher/` | `teacher` toparyna degişli mugallym paneli |
 | `/learn/<kurs-id>/` | Kursuň ilkinji sapagy |
 | `/learn/<kurs-id>/<sapak-belgisi>/` | Belgili sapak; sanamak 0-dan başlanýar |
 | `/admin/` | Django admin sahypasy |
@@ -251,58 +269,29 @@ görnüşinde açmak üçin:
 scripts\run_fullscreen.bat
 ```
 
-## 10. Docker Compose bilen işletmek
+## 10. Önümçilige ýerleşdirmek
 
-Docker Desktop-y işe giriziň, soňra taslama kökünde:
-
-```sh
-docker compose up --build -d
-docker compose ps
-docker compose logs web
-```
-
-Programma `http://localhost:8000/` salgysynda elýeterli bolmaly. Compose
-`Dockerfile`-dan `web` image-ni gurýar, port `8000`-i açýar we konteýner
-başlanda `python manage.py migrate`-den soň Django development serwerini
-`0.0.0.0:8000` salgysynda işe goýýar.
-
-`docker-compose.yml` SQLite maglumat bazasyny `/data/db.sqlite3` ýolunda
-saklamak üçin `sqlite_data` atly Docker volume-i ulanýar. `DJANGO_DB_PATH`
-daşky gurşaw üýtgeýjisi sazlanmasa, Django maglumat bazasy adaty
-`BASE_DIR/db.sqlite3` faýlynda galýar.
-
-Konteýnerleri duruzmak:
-
-```sh
-docker compose down
-```
-
-Bu buýruk atlandyrylan volume-i galdyrýar. **Seresap boluň:** şu buýruk volume-i
-we onuň içindäki maglumat bazasyny hem pozýar:
-
-```sh
-docker compose down -v
-```
-
-`.dockerignore` Git taryhyny, Python virtual gurşawlaryny, bytecode, SQLite
-faýllaryny we ýygnalan statik faýllary image gurluşynyň kontekstine goşmaýar.
+Taslama Docker/Compose ýerleşdiriş gurallaryny öz içine almaýar. Linux
+serwerinde Gunicorn-y systemd hyzmaty, Nginx-i HTTPS ters proksi hökmünde
+ulanyp göni işletmek barada görkezmeler [DEPLOYMENT.md](./DEPLOYMENT.md)-da.
+Önümçilikde `config.settings_production`, aýratyn gizlin açar, HTTPS,
+`ALLOWED_HOSTS` we bir Gunicorn worker gerek. SQLite maglumat bazasyny
+serweriň persistent bukjasynda saklap, backup alyň; Docker okuw sapaklarynda
+görkezilen Compose buýruklary diňe okuw mysalydyr.
 
 ## 11. Daşky gurşaw sazlamalary we howpsuzlyk
 
-`config/settings.py` şu sazlamalary daşky gurşaw üýtgeýjilerinden okaýar:
+Ähli daşky gurşaw üýtgeýjileriniň sanawy, default-lary we ulanylyşy
+`README.md` hem-de `.env.example` içinde. Önümçilikde
+`DJANGO_SETTINGS_MODULE=config.settings_production` ulanylýar; sekret,
+explicit `ALLOWED_HOSTS`, Secure session/CSRF cookies, HTTPS redirect we
+JSON loglar talap edilýär. `DEBUG` önümçilik konfigurasiýasynda hemişe öçük.
+Rate limitler SQLite-da HMAC bilen hash edilen key-lere saklanýar. Login,
+registrasiýa, quiz start we submit limitleri `.env`-den sazlanýar.
 
-| Üýtgeýji | Adaty baha | Düşündiriş |
-|---|---|---|
-| `DJANGO_SECRET_KEY` | `local-development-key-change-before-deploy` | Django gizlin açary; önümçilikde hökman gizlin, güýçli baha bilen çalşyryň |
-| `DJANGO_DEBUG` | `1` | `1` bolanda debug režimi açyk; önümçilikde `0` ediň |
-| `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1` | Rugsat berlen host atlarynyň otur bilen bölünen sanawy |
-| `DJANGO_DB_PATH` | Taslamanyň kökündäki `db.sqlite3` | SQLite maglumat bazasynyň faýl ýoly; Docker Compose `/data/db.sqlite3` belleýär |
-
-Häzirki Docker sazlamasy ýerli okuw we synag üçin niýetlenendir: Django-nyň
-development `runserver` serwerini ulanýar we `DEBUG` adaty ýagdaýda açykdyr.
-Ony önümçilik serweri hökmünde ulanmaň. Önümçilikde aýratyn deployment
-sazlamalary, gizlin açarlary, laýyk WSGI/ASGI serweri, statik faýl hyzmaty,
-`ALLOWED_HOSTS` we howpsuzlyk çäreleri gerek.
+Önümçilikde ulanyjy tarapyndan media upload edilmeýär. `MEDIA_ROOT` bukjasy
+diňe geljekde goşuljak mümkinçilikler üçin taýýarlanyldy; statik faýllary
+WhiteNoise hyzmat edýär.
 
 ## 12. Barlaglar
 
@@ -311,22 +300,21 @@ Taslama kökünde Django testlerini we konfigurasiýa barlagyny işlediň:
 ```powershell
 py manage.py test
 py manage.py check
+py manage.py check --deploy --settings=config.settings_production
+coverage run --rcfile=.coveragerc manage.py test
+coverage report --rcfile=.coveragerc
 ```
 
-Testler kurs sanawy, okuw we saglyk sahypalary, ähli sapak URL-leriniň
-elýeterliligi, nädogry URL-ler, Docker boýunça täze sapak we diplomdaky mysal
-buýruklarynyň düşündirişlerini barlaýar.
+Testler kurs/sapak, hasaba alyş/CSRF, rate limit, Git/GitHub/Docker test,
+SQLite backup, JSON sync, student maglumatlarynyň gizlinligi, mugallym
+analitikasy we migrasiýa barlaglaryny öz içine alýar.
 
-Docker guruşynyň bardygyny we wersiýalaryny görmek üçin:
+Linux önümçilik hyzmatynyň ýagdaýyny we loglaryny görmek üçin:
 
 ```sh
-docker --version
-docker compose version
+sudo systemctl status learning-app
+sudo journalctl -u learning-app -n 100 --no-pager
 ```
-
-Docker buýruklary tapylmasa, Docker Desktop/Engine gurulmadyk ýa-da daemon
-işlemeýän bolup biler. Docker barlagy Django testleriniň ýerine geçmeýär; ikisi
-taslamanyň dürli böleklerini barlaýar.
 
 ## 13. Tejribe akymy we giňeltmek
 
@@ -339,7 +327,9 @@ taslamanyň dürli böleklerini barlaýar.
 - Reňkleri, ýerleşişi we kiçi ekran düzgünlerini üýtgetmek:
   `courses/static/courses/styles.css`.
 - Django sazlamalaryny üýtgetmek: `config/settings.py`.
+- Önümçilik sazlamalary: `config/settings_production.py`.
 - Django sahypalarynyň garaşylýan netijelerini barlamak: `courses/tests.py`.
+- Maglumat bazasyna backup almak: `python manage.py backup_database`.
 
 Täze terminal buýrugy öwredilende, şol buýrugyň simulýatoryň `run` /
 `runGit` / `runGh` / `runDocker` işläp bejerişine hakykatdanam goşulandygyny

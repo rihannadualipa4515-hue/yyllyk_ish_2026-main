@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.db.models import Q
 
 
 class Course(models.Model):
@@ -67,6 +68,26 @@ class QuizAttempt(models.Model):
 
     class Meta:
         ordering = ("-completed_at", "-started_at")
+        indexes = [
+            models.Index(
+                fields=("user", "section", "-completed_at"),
+                name="quiz_user_section_date_idx",
+            ),
+            models.Index(
+                fields=("section", "-completed_at"),
+                name="quiz_section_date_idx",
+            ),
+        ]
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(section__in=("git", "github", "docker")),
+                name="quiz_attempt_valid_section",
+            ),
+            models.CheckConstraint(
+                condition=Q(score__gte=0) & Q(score__lte=100),
+                name="quiz_attempt_score_range",
+            ),
+        ]
 
     def __str__(self):
         return f"{self.user} — {self.section} ({self.score}%)"
@@ -96,9 +117,24 @@ class QuizRetakePermission(models.Model):
     granted_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
-        unique_together = ("user", "section")
         ordering = ("user__username", "section")
+        constraints = [
+            models.UniqueConstraint(
+                fields=("user", "section"),
+                name="unique_quiz_retake_permission",
+            ),
+            models.CheckConstraint(
+                condition=Q(section__in=("git", "github", "docker")),
+                name="quiz_retake_valid_section",
+            ),
+        ]
 
     def __str__(self):
         status = "rugsat berildi" if self.allowed else "rugsat ýok"
         return f"{self.user} — {self.section} ({status})"
+
+
+class RateLimitBucket(models.Model):
+    key = models.CharField(max_length=64, primary_key=True)
+    count = models.PositiveIntegerField(default=0)
+    expires_at = models.DateTimeField(db_index=True)

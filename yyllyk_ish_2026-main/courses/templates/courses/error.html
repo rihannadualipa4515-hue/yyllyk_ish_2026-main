@@ -1,0 +1,27 @@
+{% extends "courses/base.html" %}
+
+{% block title %}Ýalňyşlyk {{ status_code }} — Ädimme-ädim okuw{% endblock %}
+{% block content %}
+<main class="form-page">
+  <section class="form-card" role="alert">
+    <p class="eyebrow">Ýalňyşlyk {{ status_code }}</p>
+    {% if status_code == 400 %}
+    <h1>Haýyş nädogry</h1>
+    <p>Haýyşyňyzy barlap, täzeden synanyşyň.</p>
+    {% elif status_code == 403 %}
+    <h1>Bu sahypa elýeterli däl</h1>
+    <p>Bu hereketi ýerine ýetirmek üçin rugsadyňyz ýok.</p>
+    {% elif status_code == 404 %}
+    <h1>Sahypa tapylmady</h1>
+    <p>Gözleýän sahypaňyz tapylmady.</p>
+    {% elif status_code == 429 %}
+    <h1>Haýyşlaryň sany köp</h1>
+    <p>Biraz garaşyň we täzeden synanyşyň.</p>
+    {% else %}
+    <h1>Serwerde säwlik ýüze çykdy</h1>
+    <p>Haýyşy häzir ýerine ýetirip bolmady. Soňrak täzeden synanyşyň.</p>
+    {% endif %}
+    <a class="button button-primary" href="{% url 'courses:index' %}">Baş sahypa</a>
+  </section>
+</main>
+{% endblock %}
